@@ -1,5 +1,5 @@
 ===============================================================================
- ZETA RAYS OS 3.5
+ ZETA RAYS OS 4.0
  A free, minimal operating system with local AI and security tools.
  https://zetarays.org   .   info@zetarays.org
 ===============================================================================
@@ -13,56 +13,67 @@
   7. ZETA, the AI
 
 
-NEW IN ZETA RAYS 3.5
+NEW IN ZETA RAYS 4.0
 -------------------------------------------------------------------------------
 
-- ZETA WATCH, real-time security monitoring: failed and successful SSH
-  logins, wrong passwords at login, lock screen and administrator prompts,
-  logins as root, new accounts and administrator rights, changes to the
-  files that decide who can log in, new open ports, programs running from
-  temporary folders. Alerts on screen, or read aloud. An address that keeps
-  failing the SSH password is blocked for an hour (never your own local
-  network, unless you choose so). Weekly rkhunter check; optional Suricata.
-  Settings > ZETA WATCH. It reports what the system records: it is not an
-  antivirus and cannot promise to catch everything.
-- Desktop icons keep their place after a restart and when the resolution
-  changes. Settings > Desktop & Icons: size, spacing, grid, names (size,
-  lines, color, shadow), single or double click, Arrange, Reset.
-- Windows reopen where you closed them. Settings > Windows & Multitasking.
-- Settings > Users (add, rename, remove, passwords, administrator rights,
-  who is logged in), Settings > Firewall & SSH, Settings > Startup
-  Applications. Every password field has the eye button.
-- Voices: Sara, Nicola, Serena, Paola (Italian); Heart, Michael, George
-  (British), Lessac (English). ZETA speaks always or only when you ask.
-- ZETA answers Linux questions from the manual page of the command and the
-  ArchWiki, with sources; Settings > AI shows what ZETA did.
-- Three new wallpapers: Circuit core (the wallpaper of 3.5, also behind the
-  login screen), Fortress and Watch.
-- The OVA also imports in VMware. On a Mac with Apple silicon, VMware Fusion
-  imports it as "Debian 12.x 64-bit": set Settings > General > OS to
-  "Debian 12.x 64-bit Arm" before the first start (or install from the ISO).
+- A safer upgrade for computers with a NAS or a media server: it stops
+  before changing anything if /etc/fstab lists the same folder twice or a
+  data disk is connected but not mounted; it records and checks every data
+  disk of /etc/fstab on its own; it never touches fstab, network shares,
+  Jellyfin, Plex or Emby, and tells you at the end if the server stopped.
+- SSH: on for the local network after installing. From the internet (a
+  switch in Settings > Firewall & SSH) a password login needs at least 8
+  characters, or a key.
+- Files as administrator: a confirmation before the password, and new
+  right-click actions: Delete (into an administrator trash, restorable for
+  7 days), New Folder, Permissions, Restore.
+- Overlapping windows: a click on the window in front always goes to it,
+  and the keyboard stays in the window you clicked (no more flashing borders
+  when the pointer passes over other windows). To have the keyboard follow
+  the pointer: Settings > Windows & Multitasking.
+- Five new 4K wallpapers, the pyramids: the blue one is the 4.0 desktop
+  (Settings > Appearance, or ask ZETA: set the white pyramid wallpaper).
+- Dock: a click on an open app brings it to the front; a dot under open
+  apps; Move Left / Move Right; adjustable spacing.
+- ZETA RAYS menu: Favorites, your own order by dragging, new categories.
+- Desktop icons: any font and color, reverse order, hide Home, Trash or
+  single icons; no more icons piled up when the desktop is full.
+- Windows move to the main display when a monitor is unplugged, can be made
+  as large as you want, and every monitor has its own scale.
+- Settings has a search field; notifications have per-app rules and a
+  grouped history; laptops warn at 10% and 5% battery.
+- Search: filters for type, date and size, matches in bold, Space for Quick
+  Look, Office documents, updates within about 30 seconds on AC power.
+- Text recognition: picture and text side by side, searchable PDF,
+  "Document photo" mode, more languages, a button in Quick Look.
+- ZETA AI: tiers for 8, 16, 32 and 64 GB with memory limits to match; the
+  AI service runs sandboxed.
+- Hardware: Bluetooth audio, recent laptop audio, Vulkan and video decoding,
+  more Wi-Fi firmware, scanners, exFAT.
+- Lighter in the background: ZETA WATCH wakes up only when something
+  happens; the health check runs every 5 minutes.
 
-Upgrading from version 3.0, without reinstalling
+Upgrading from version 3.5, without reinstalling
   Download the upgrade file for your computer from zetarays.org (Download
   section), next to the images:
-    zetarays-3.5-upgrade-amd64.run    Intel and AMD PCs
-    zetarays-3.5-upgrade-arm64.run    Apple Silicon and ARM
+    zetarays-4.0-upgrade-amd64.run    Intel and AMD PCs
+    zetarays-4.0-upgrade-arm64.run    Apple Silicon and ARM
   Open a terminal in the folder of the file (amd64 shown here):
-    sudo bash zetarays-3.5-upgrade-amd64.run --dry-run
+    sudo bash zetarays-4.0-upgrade-amd64.run --dry-run
         shows what would change, and changes nothing
-    sudo bash zetarays-3.5-upgrade-amd64.run
+    sudo bash zetarays-4.0-upgrade-amd64.run
         upgrades (it asks before starting), then offers to restart
   Without a terminal: in Files, right-click the file > Properties >
   Permissions, allow running it as a program, then double-click it and
   choose Run. A terminal window shows the progress and the system asks for
   the administrator password.
-  It checks the system first (version 3.0, architecture, free space, the
+  It checks the system first (version 3.5, architecture, free space, the
   Debian servers) and changes nothing if a check fails. Every file it
-  replaces is saved in /var/backups/zeta-rays-3.0-DATE/. Your files, apps
+  replaces is saved in /var/backups/zeta-rays-3.5-DATE/. Your files, apps
   and settings stay; a settings file you changed by hand is kept, and the
   new version is written next to it as FILE.dpkg-dist. Running it again is
   safe. To go back, run this and restart:
-    sudo bash /var/backups/zeta-rays-3.0-DATE/rollback.sh
+    sudo bash /var/backups/zeta-rays-3.5-DATE/rollback.sh
   The AI model is not in the file: the model you have keeps working, and
   Settings > AI offers the new one with a Download button. Log:
   /var/log/zeta-rays-upgrade.log.
@@ -73,6 +84,9 @@ Upgrading from version 3.0, without reinstalling
   fingerprint of every file), stops if one cannot be read completely, and
   checks them again at the end. A NAS that is off is not a problem. Check
   them again later with: sudo zeta-upgrade-verify
+  Data disks mounted from /etc/fstab (like /srv/nas/...) are recorded even
+  if you did not list them; listing them is still the safest choice.
+  Before upgrading, check that the disk is mounted: findmnt /srv/nas/NAME
   System settings files you changed yourself stay as they are. To keep
   others unchanged as well, list them (under /etc, one per line) in
   /etc/zeta/upgrade-keep. The firewall is not reloaded during the upgrade:
@@ -83,21 +97,21 @@ Upgrading from version 3.0, without reinstalling
 1. WHICH FILE TO DOWNLOAD
 -------------------------------------------------------------------------------
 
-  zetarays-3.5-amd64.iso    Intel and AMD PCs. This is the right file for
+  zetarays-4.0-amd64.iso    Intel and AMD PCs. This is the right file for
                             almost every desktop and laptop.
-                            7,655,510,016 bytes (7.66 GB)
+                            7,711,377,408 bytes (7.71 GB)
 
-  zetarays-3.5-arm64.iso    64-bit ARM machines and Apple Silicon Macs
+  zetarays-4.0-arm64.iso    64-bit ARM machines and Apple Silicon Macs
                             (with UTM or QEMU).
-                            7,772,133,376 bytes (7.77 GB)
+                            7,831,185,408 bytes (7.83 GB)
 
-  zetarays-3.5-amd64.ova    Ready-made VirtualBox machine for Intel and AMD
+  zetarays-4.0-amd64.ova    Ready-made VirtualBox machine for Intel and AMD
                             PCs. Import it and start it, nothing to install.
-                            7,913,205,760 bytes (7.91 GB)
+                            7,983,626,240 bytes (7.98 GB)
 
-  zetarays-3.5-arm64.ova    Ready-made VirtualBox machine for Apple Silicon
+  zetarays-4.0-arm64.ova    Ready-made VirtualBox machine for Apple Silicon
                             Macs (VirtualBox 7.2 or later).
-                            8,030,474,240 bytes (8.03 GB)
+                            8,100,024,320 bytes (8.10 GB)
 
 Use an ISO to install ZETA RAYS on a computer, or to try it from a USB stick
 without touching your disk. Use an OVA to try it inside a window, leaving your
@@ -114,10 +128,10 @@ system then uses them everywhere (see "Language and keyboard" in section 6).
 Always check that the file arrived intact. The SHA-256 checksum must match
 exactly.
 
-  arm64.iso   f0febe685b74f0b0fdb43004dfccf5aa46105a528ddba6c7272b0c2a0fd511ac
-  arm64.ova   a222d11199c7d0caacc29acceee1762da704f626472db15485d9b82797f019a2
-  amd64.iso   71bee39749067b25c87b9c54121f7a9e3d6021464ab923a49937e17b8861e29c
-  amd64.ova   5d10c519291b0db4d92d20605e51c3f03853cf92a3c2ea1590f95a679de866d2
+  arm64.iso   296a70af331e5784f192546b922f133a275fd1b33b1e6b585551d8e179443dce
+  arm64.ova   c3407ec8bfe3fa35b1f69e86e1aec3f20ccad50ff99b533680b5ee387c9f0fdf
+  amd64.iso   7797603cef0bb189afeb56559f15e89508e0348f71e55be9878a7a5efdf6b138
+  amd64.ova   9ee133b04addb06daa5662458bc422f3db5685ddc62df6c19879d9649f632230
 
 The same checksums, and those of the two upgrade files, are in the
 SHA256SUMS file, next to the images.
@@ -125,13 +139,13 @@ SHA256SUMS file, next to the images.
 How to check:
 
   Windows (PowerShell)
-      Get-FileHash .\zetarays-3.5-amd64.iso -Algorithm SHA256
+      Get-FileHash .\zetarays-4.0-amd64.iso -Algorithm SHA256
 
   macOS (Terminal)
-      shasum -a 256 zetarays-3.5-arm64.iso
+      shasum -a 256 zetarays-4.0-arm64.iso
 
   Linux (Terminal)
-      sha256sum zetarays-3.5-amd64.iso
+      sha256sum zetarays-4.0-amd64.iso
 
   All files at once, with SHA256SUMS in the same folder:
       sha256sum -c SHA256SUMS        (Linux)
