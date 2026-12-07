@@ -1,5 +1,5 @@
 ===============================================================================
- ZETA RAYS OS 4.0
+ ZETA RAYS OS 4.5
  A free, minimal operating system with local AI and security tools.
  https://zetarays.org   .   info@zetarays.org
 ===============================================================================
@@ -13,67 +13,54 @@
   7. ZETA, the AI
 
 
-NEW IN ZETA RAYS 4.0
+NEW IN ZETA RAYS 4.5
 -------------------------------------------------------------------------------
 
-- A safer upgrade for computers with a NAS or a media server: it stops
-  before changing anything if /etc/fstab lists the same folder twice or a
-  data disk is connected but not mounted; it records and checks every data
-  disk of /etc/fstab on its own; it never touches fstab, network shares,
-  Jellyfin, Plex or Emby, and tells you at the end if the server stopped.
-- SSH: on for the local network after installing. From the internet (a
-  switch in Settings > Firewall & SSH) a password login needs at least 8
-  characters, or a key.
-- Files as administrator: a confirmation before the password, and new
-  right-click actions: Delete (into an administrator trash, restorable for
-  7 days), New Folder, Permissions, Restore.
-- Overlapping windows: a click on the window in front always goes to it,
-  and the keyboard stays in the window you clicked (no more flashing borders
-  when the pointer passes over other windows). To have the keyboard follow
-  the pointer: Settings > Windows & Multitasking.
-- Five new 4K wallpapers, the pyramids: the blue one is the 4.0 desktop
-  (Settings > Appearance, or ask ZETA: set the white pyramid wallpaper).
-- Dock: a click on an open app brings it to the front; a dot under open
-  apps; Move Left / Move Right; adjustable spacing.
-- ZETA RAYS menu: Favorites, your own order by dragging, new categories.
-- Desktop icons: any font and color, reverse order, hide Home, Trash or
-  single icons; no more icons piled up when the desktop is full.
-- Windows move to the main display when a monitor is unplugged, can be made
-  as large as you want, and every monitor has its own scale.
-- Settings has a search field; notifications have per-app rules and a
-  grouped history; laptops warn at 10% and 5% battery.
-- Search: filters for type, date and size, matches in bold, Space for Quick
-  Look, Office documents, updates within about 30 seconds on AC power.
-- Text recognition: picture and text side by side, searchable PDF,
-  "Document photo" mode, more languages, a button in Quick Look.
-- ZETA AI: tiers for 8, 16, 32 and 64 GB with memory limits to match; the
-  AI service runs sandboxed.
-- Hardware: Bluetooth audio, recent laptop audio, Vulkan and video decoding,
-  more Wi-Fi firmware, scanners, exFAT.
-- Lighter in the background: ZETA WATCH wakes up only when something
-  happens; the health check runs every 5 minutes.
+- ZETA CORE, the AI engine: ZETA now runs the local model itself, with the
+  llama.cpp server that comes with Ollama and Ollama's own settings, for
+  your user only, on a private channel with no network port. Same speed and
+  memory as before; Ollama still downloads the models and answers by itself
+  whenever ZETA CORE can't start.
+- About three times faster after a pause: the start of the conversation is
+  kept on disk, so the first reply after the model was unloaded comes in
+  about 2.5 seconds instead of 7 or 8.
+- Colibri (experimental) for large models on computers with 32 GB of RAM
+  or more, or an NVIDIA card: Settings > AI > ZETA CORE > Engine. When it
+  can't start, ZETA CORE answers.
+- Plan and check-up in Settings > AI > ZETA CORE: the engine in use and why,
+  the expected speed, and a Check button with a fix for every problem. In a
+  terminal: zeta --plan, zeta --doctor, zeta --engine.
+- One model in memory at a time: the engine that is not in use frees its
+  RAM, and Windows & Memory shows and frees the AI model too.
+- ZETA understands more without the model: empty the Trash (it asks
+  first), go to workspace N, play, pause, next or previous track in any
+  player, night light on or off; open, close and volume also in Spanish,
+  French, Portuguese and German.
+- The black pyramid is the 4.5 wallpaper (desktop and login screen); the
+  red pyramid is a new 4K export with no white line at the bottom.
+- Updated: every Debian package, Ollama 0.40.21, LocalSend 1.19.0.
 
-Upgrading from version 3.5, without reinstalling
+Upgrading from version 4.0, without reinstalling
   Download the upgrade file for your computer from zetarays.org (Download
   section), next to the images:
-    zetarays-4.0-upgrade-amd64.run    Intel and AMD PCs
-    zetarays-4.0-upgrade-arm64.run    Apple Silicon and ARM
+    zetarays-4.5-upgrade-amd64.run    Intel and AMD PCs
+    zetarays-4.5-upgrade-arm64.run    Apple Silicon and ARM
   Open a terminal in the folder of the file (amd64 shown here):
-    sudo bash zetarays-4.0-upgrade-amd64.run --dry-run
+    sudo bash zetarays-4.5-upgrade-amd64.run --dry-run
         shows what would change, and changes nothing
-    sudo bash zetarays-4.0-upgrade-amd64.run
+    sudo bash zetarays-4.5-upgrade-amd64.run
         upgrades (it asks before starting), then offers to restart
   Without a terminal: in Files, right-click the file > Properties >
   Permissions, allow running it as a program, then double-click it and
   choose Run. A terminal window shows the progress and the system asks for
   the administrator password.
-  It checks the system first (version 3.5, architecture, free space, the
+  It checks the system first (version 4.0, architecture, free space, the
   Debian servers) and changes nothing if a check fails. Every file it
-  replaces is saved in /var/backups/zeta-rays-3.5-DATE/. Your files, apps
+  replaces is saved in /var/backups/zeta-rays-4.0-DATE/. Your files, apps
   and settings stay; a settings file you changed by hand is kept, and the
   new version is written next to it as FILE.dpkg-dist. Running it again is
   safe. To go back, run this and restart:
-    sudo bash /var/backups/zeta-rays-3.5-DATE/rollback.sh
+    sudo bash /var/backups/zeta-rays-4.0-DATE/rollback.sh
   The AI model is not in the file: the model you have keeps working, and
   Settings > AI offers the new one with a Download button. Log:
   /var/log/zeta-rays-upgrade.log.
@@ -97,21 +84,21 @@ Upgrading from version 3.5, without reinstalling
 1. WHICH FILE TO DOWNLOAD
 -------------------------------------------------------------------------------
 
-  zetarays-4.0-amd64.iso    Intel and AMD PCs. This is the right file for
+  zetarays-4.5-amd64.iso    Intel and AMD PCs. This is the right file for
                             almost every desktop and laptop.
-                            7,711,377,408 bytes (7.71 GB)
+                            7,718,989,824 bytes (7.72 GB)
 
-  zetarays-4.0-arm64.iso    64-bit ARM machines and Apple Silicon Macs
+  zetarays-4.5-arm64.iso    64-bit ARM machines and Apple Silicon Macs
                             (with UTM or QEMU).
-                            7,831,185,408 bytes (7.83 GB)
+                            7,832,913,920 bytes (7.83 GB)
 
-  zetarays-4.0-amd64.ova    Ready-made VirtualBox machine for Intel and AMD
+  zetarays-4.5-amd64.ova    Ready-made VirtualBox machine for Intel and AMD
                             PCs. Import it and start it, nothing to install.
-                            7,983,626,240 bytes (7.98 GB)
+                            7,985,438,720 bytes (7.99 GB)
 
-  zetarays-4.0-arm64.ova    Ready-made VirtualBox machine for Apple Silicon
+  zetarays-4.5-arm64.ova    Ready-made VirtualBox machine for Apple Silicon
                             Macs (VirtualBox 7.2 or later).
-                            8,100,024,320 bytes (8.10 GB)
+                            8,102,256,640 bytes (8.10 GB)
 
 Use an ISO to install ZETA RAYS on a computer, or to try it from a USB stick
 without touching your disk. Use an OVA to try it inside a window, leaving your
@@ -128,10 +115,10 @@ system then uses them everywhere (see "Language and keyboard" in section 6).
 Always check that the file arrived intact. The SHA-256 checksum must match
 exactly.
 
-  arm64.iso   296a70af331e5784f192546b922f133a275fd1b33b1e6b585551d8e179443dce
-  arm64.ova   c3407ec8bfe3fa35b1f69e86e1aec3f20ccad50ff99b533680b5ee387c9f0fdf
-  amd64.iso   7797603cef0bb189afeb56559f15e89508e0348f71e55be9878a7a5efdf6b138
-  amd64.ova   9ee133b04addb06daa5662458bc422f3db5685ddc62df6c19879d9649f632230
+  arm64.iso   ff52e7c4d4d1d10af734fd9486889b149be720629cd219fee1fe6383ffa2e2f8
+  arm64.ova   61f80c27f2746c62618917c3b72fbf68122b055499dc7b4746845249f0b2f9ff
+  amd64.iso   4d46864de797e84ae7cbdb991c6a5013fd93b7daa7aa7adf869d4eca90a4e14c
+  amd64.ova   78f1c96dcd4ff82249fb84dd0392327d1c654b53e5c14c2962d5996a393f0f1d
 
 The same checksums, and those of the two upgrade files, are in the
 SHA256SUMS file, next to the images.
@@ -139,13 +126,13 @@ SHA256SUMS file, next to the images.
 How to check:
 
   Windows (PowerShell)
-      Get-FileHash .\zetarays-4.0-amd64.iso -Algorithm SHA256
+      Get-FileHash .\zetarays-4.5-amd64.iso -Algorithm SHA256
 
   macOS (Terminal)
-      shasum -a 256 zetarays-4.0-arm64.iso
+      shasum -a 256 zetarays-4.5-arm64.iso
 
   Linux (Terminal)
-      sha256sum zetarays-4.0-amd64.iso
+      sha256sum zetarays-4.5-amd64.iso
 
   All files at once, with SHA256SUMS in the same folder:
       sha256sum -c SHA256SUMS        (Linux)
