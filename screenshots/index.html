@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZETA RAYS OS 5.0: screenshots of the local AI, security and desktop</title>
+<meta name="description" content="Real screenshots of ZETA RAYS OS 5.0: ZETA, the private AI with a particle face that works on your computer, ZETA WATCH, the System Monitor, the Security center, the desktop and the wallpapers.">
+<meta property="og:title" content="ZETA RAYS OS 5.0: screenshots">
+<meta property="og:description" content="ZETA at work in full screen, her particle face in five colors, ZETA WATCH, the Monitor and the Security center: real screens of ZETA RAYS OS 5.0.">
+<meta property="og:image" content="https://www.zetarays.org/screenshots/zeta-mode-ai-plan.jpg">
+<meta property="og:url" content="https://www.zetarays.org/screenshots/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<!-- The screenshots page (5.0): real screens of the system, captured in a
+     test virtual machine with the English interface, grouped by theme, then
+     the wallpapers that are not in the home page gallery (the home page
+     shows the six pyramids). The pictures are WebP in this folder: the
+     640 px one for the grid, the full size behind the link. Italian in the page text, English in data-en, with the same
+     language switch and remembered choice (zr-lang) as the home page. The
+     wallpapers are read from /wallpapers/, the folder the home page uses:
+     no copies here. -->
+<style>
+  :root{
+    --bg:#000;
+    --fg:#f2f2f2;
+    --muted:#8a8a8a;
+    --line:#1f1f1f;
+    --accent:#2b8cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:Roboto,system-ui,sans-serif;
+    font-weight:300;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:22px 32px;border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-weight:500;letter-spacing:.12em}
+  .brand svg{width:26px;height:26px}
+  nav{display:flex;align-items:center;gap:28px;font-size:.9rem;color:var(--muted)}
+  nav a:hover,nav a[aria-current]{color:var(--fg)}
+  .lang{display:flex;border:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:.75rem}
+  .lang button{background:transparent;color:var(--muted);border:0;padding:6px 9px;cursor:pointer;font:inherit}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:#000}
+
+  main{max-width:1280px;margin:0 auto;padding:64px 32px 96px}
+  h1{font-size:2rem;font-weight:300;letter-spacing:.02em;margin-bottom:10px}
+  .lead{color:var(--muted);max-width:60ch;margin-bottom:56px}
+
+  h2{
+    font-family:"JetBrains Mono",monospace;font-weight:400;font-size:.85rem;
+    color:var(--muted);letter-spacing:.08em;
+    padding-bottom:12px;border-bottom:1px solid var(--line);margin:64px 0 28px;
+  }
+  h2:first-of-type{margin-top:0}
+
+  .grid{display:grid;gap:32px}
+  .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  figure{min-width:0}
+  figure a{display:block;border:1px solid var(--line);background:#050505}
+  figure a:hover{border-color:var(--accent)}
+  figure img{display:block;width:100%;height:auto}
+  .grid.three img{aspect-ratio:16/9;object-fit:cover}
+  .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.two img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .grid .wide{grid-column:1 / -1}
+  .grid .wide img{aspect-ratio:auto;object-fit:contain}
+  figcaption{
+    font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);
+    margin-top:10px;
+  }
+  figcaption span{color:var(--fg)}
+  .back{margin-top:64px;font-family:"JetBrains Mono",monospace;font-size:.85rem}
+  .back a{color:var(--accent)}
+  @media (max-width:560px){ .back{display:flex;flex-direction:column;gap:8px} .back .sep{display:none} }
+
+  footer{
+    border-top:1px solid var(--line);padding:28px 32px;
+    font-size:.8rem;color:var(--muted);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  }
+
+  @media (max-width:820px){
+    header{padding:18px 20px}
+    nav{gap:18px;font-size:.82rem}
+    nav a:not([aria-current]){display:none}
+    main{padding:40px 20px 72px}
+    h1{font-size:1.5rem}
+    footer{padding:24px 20px}
+  }
+  @media (max-width:560px){ .grid.three, .grid.two{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="/" aria-label="ZETA RAYS home">
+    <svg viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+      <path d="M50 4 L96 86 L4 86 Z"/>
+      <path d="M50 16 L84 78 L16 78 Z"/>
+      <path d="M50 16 L50 48 M50 48 L16 78 M50 48 L84 78 M50 48 L50 78"/>
+    </svg>
+    ZETA RAYS
+  </a>
+  <nav>
+    <a href="/#zeta" data-en="ZETA">ZETA</a>
+    <a href="/#face" data-en="Face and voice">Volto e voce</a>
+    <a href="/#system" data-en="The system">Il sistema</a>
+    <a href="/screenshots/" aria-current="page" data-en="Screenshots">Screenshot</a>
+    <a href="/#download" data-en="Download">Scarica</a>
+    <div class="lang" role="group" aria-label="Lingua / Language">
+      <button id="lang-it" aria-pressed="false">IT</button>
+      <button id="lang-en" aria-pressed="true">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <h1 data-en="ZETA RAYS OS 5.0, live">ZETA RAYS OS 5.0, dal vivo</h1>
+  <p class="lead" data-en="Real screens of ZETA RAYS OS 5.0, not mock-ups, with the interface in English: ZETA and her particle face, the security tools, the desktop and every wallpaper. Click any image to open it at full size.">Schermate vere di ZETA RAYS OS 5.0, non bozzetti, con l'interfaccia in inglese: ZETA e il suo volto di particelle, gli strumenti di sicurezza, la scrivania e tutti gli sfondi. Fai click su un'immagine per aprirla a grandezza piena.</p>
+
+  <h2 data-en="ZETA · local AI">ZETA · AI locale</h2>
+  <div class="grid two">
+    <figure class="wide">
+      <a href="zeta-mode-ai-plan.webp"><img src="zeta-mode-ai-plan-640.webp" srcset="zeta-mode-ai-plan-640.webp 640w, zeta-mode-ai-plan-1280.webp 1280w, zeta-mode-ai-plan.webp 2560w" sizes="(max-width: 560px) 100vw, 1216px" alt="Modalità ZETA a tutto schermo: il volto di particelle a forma di piramide e un piano in due passi completato, con una spunta per ogni passo" data-en-alt="ZETA mode in full screen: the particle face shaped as a pyramid and a two-step plan done, with a check mark for each step" fetchpriority="high" width="2560" height="1600"></a>
+      <figcaption data-en="<span>ZETA mode</span> · “create the folder Trip on the desktop and then turn up the volume”: two actions, two check marks, one Undo"><span>Modalità ZETA</span> · «crea la cartella Trip sulla scrivania e poi alza il volume»: due azioni, due spunte, un solo Annulla</figcaption>
+    </figure>
+    <figure class="wide">
+      <a href="zeta-particle-face-accent-colors.webp"><img src="zeta-particle-face-accent-colors-950.webp" srcset="zeta-particle-face-accent-colors-950.webp 950w, zeta-particle-face-accent-colors-1900.webp 1900w, zeta-particle-face-accent-colors.webp 3800w" sizes="(max-width: 560px) 100vw, 1216px" alt="Il volto di ZETA fatto di particelle nei cinque colori d'accento: blu, rosso, verde, viola e bianco" data-en-alt="ZETA's particle face in the five accent colors: blue, red, green, purple and white" loading="lazy" decoding="async" width="3800" height="600"></a>
+      <figcaption data-en="<span>Her face</span> · thousands of particles in the accent color you choose"><span>Il suo volto</span> · migliaia di particelle nel colore d'accento che scegli</figcaption>
+    </figure>
+    <figure>
+      <a href="zeta-core-ai-assistant.webp"><img src="zeta-core-ai-assistant-640.webp" srcset="zeta-core-ai-assistant-640.webp 640w, zeta-core-ai-assistant-1280.webp 1280w, zeta-core-ai-assistant.webp 2560w" sizes="(max-width: 560px) 100vw, 600px" alt="La finestra di ZETA Core sulla scrivania: ha creato la cartella Trip, che compare sulla scrivania, e ha alzato il volume" data-en-alt="The ZETA Core window on the desktop: she created the Trip folder, which appears on the desktop, and turned up the volume" loading="lazy" decoding="async" width="2560" height="1600"></a>
+      <figcaption data-en="<span>ZETA Core</span> · the folder appears on the desktop while she tells you"><span>ZETA Core</span> · la cartella compare sulla scrivania mentre lei te lo dice</figcaption>
+    </figure>
+    <figure>
+      <a href="zeta-mode-full-screen.webp"><img src="zeta-mode-full-screen-640.webp" srcset="zeta-mode-full-screen-640.webp 640w, zeta-mode-full-screen-1280.webp 1280w, zeta-mode-full-screen.webp 2560w" sizes="(max-width: 560px) 100vw, 600px" alt="Modalità ZETA a tutto schermo: alla domanda che ore sono a Tokyo risponde con l'ora e il giorno di Tokyo" data-en-alt="ZETA mode in full screen: asked what time it is in Tokyo, she answers with the time and day in Tokyo" loading="lazy" decoding="async" width="2560" height="1600"></a>
+      <figcaption data-en="<span>Full screen</span> · the time in Tokyo, asked by voice or in writing"><span>Tutto schermo</span> · l'ora di Tokyo, chiesta a voce o per iscritto</figcaption>
+    </figure>
+    <figure>
+      <a href="zeta-network-guardian.webp"><img src="zeta-network-guardian-640.webp" srcset="zeta-network-guardian-640.webp 640w, zeta-network-guardian-1280.webp 1280w, zeta-network-guardian.webp 2560w" sizes="(max-width: 560px) 100vw, 600px" alt="ZETA risponde alla domanda la mia rete è sicura: firewall acceso, SSH raggiungibile solo dalla rete locale, ZETA WATCH attivo, niente di sospetto" data-en-alt="ZETA answers is my network safe: firewall on, SSH reachable only from the local network, ZETA WATCH on, nothing suspicious" loading="lazy" decoding="async" width="2560" height="1600"></a>
+      <figcaption data-en="<span>Network guardian</span> · “is my network safe?”"><span>Guardiana della rete</span> · «la mia rete è sicura?»</figcaption>
+    </figure>
+    <figure>
+      <a href="zeta-terminal-in-words.webp"><img src="zeta-terminal-in-words-640.webp" srcset="zeta-terminal-in-words-640.webp 640w, zeta-terminal-in-words-1280.webp 1280w, zeta-terminal-in-words.webp 2560w" sizes="(max-width: 560px) 100vw, 600px" alt="ZETA risponde alla domanda quanto spazio mi resta: 10 GB liberi su 25, usato il 56 per cento" data-en-alt="ZETA answers how much space do I have left: 10 GB free of 25, 56 percent used" loading="lazy" decoding="async" width="2560" height="1600"></a>
+      <figcaption data-en="<span>The terminal, in words</span> · “how much space do I have left?”"><span>Il terminale, a parole</span> · «quanto spazio mi resta?»</figcaption>
+    </figure>
+  </div>
+
+  <h2 data-en="Security">Sicurezza</h2>
+  <div class="grid two">
+    <figure>
+      <a href="zeta-watch-security-alerts.webp"><img src="zeta-watch-security-alerts-640.webp" srcset="zeta-watch-security-alerts-640.webp 640w, zeta-watch-security-alerts-1280.webp 1280w, zeta-watch-security-alerts.webp 2560w" sizes="(max-width: 560px) 100vw, 600px" alt="Impostazioni, pagina ZETA WATCH: il monitoraggio attivo e cosa viene sorvegliato, accessi SSH, password, account, file importanti e rete" data-en-alt="Settings, ZETA WATCH page: monitoring on and what is watched, SSH logins, passwords, accounts, important files and network" loading="lazy" decoding="async" width="2560" height="1600"></a>
+      <figcaption data-en="<span>ZETA WATCH</span> · logins, accounts, important files and new ports"><span>ZETA WATCH</span> · accessi, account, file importanti e porte nuove</figcaption>
+    </figure>
+    <figure>
+      <a href="system-monitor.webp"><img src="system-monitor-640.webp" srcset="system-monitor-640.webp 640w, system-monitor-1280.webp 1280w, system-monitor.webp 2560w" sizes="(max-width: 560px) 100vw, 600px" alt="ZETA RAYS Monitor: salute del sistema con CPU, RAM, GPU e disco, traffico di rete in tempo reale e stato di firewall, VPN e proxy" data-en-alt="ZETA RAYS Monitor: system health with CPU, RAM, GPU and disk, real-time network traffic and the state of firewall, VPN and proxy" loading="lazy" decoding="async" width="2560" height="1600"></a>
+      <figcaption data-en="<span>Monitor</span> · network, processes and resources in real time"><span>Monitor</span> · rete, processi e risorse in tempo reale</figcaption>
+    </figure>
+    <figure>
+      <a href="security-center.webp"><img src="security-center-640.webp" srcset="security-center-640.webp 640w, security-center-1280.webp 1280w, security-center.webp 2560w" sizes="(max-width: 560px) 100vw, 600px" alt="Centro Sicurezza: firewall, cifratura del disco, avvio sicuro, aggiornamenti, isolamento delle app e registro di controllo con il loro stato reale" data-en-alt="Security center: firewall, disk encryption, secure boot, updates, app isolation and audit log with their real state" loading="lazy" decoding="async" width="2560" height="1600"></a>
+      <figcaption data-en="<span>Security</span> · the real state of the system"><span>Sicurezza</span> · lo stato vero del sistema</figcaption>
+    </figure>
+    <figure>
+      <a href="settings-local-ai.webp"><img src="settings-local-ai-640.webp" srcset="settings-local-ai-640.webp 640w, settings-local-ai-1280.webp 1280w, settings-local-ai.webp 2560w" sizes="(max-width: 560px) 100vw, 600px" alt="Impostazioni, pagina AI: il modello locale in uso, il motore ZETA CORE e Ollama, tutto sul computer" data-en-alt="Settings, AI page: the local model in use, the ZETA CORE engine and Ollama, all on the computer" loading="lazy" decoding="async" width="2560" height="1600"></a>
+      <figcaption data-en="<span>Local AI</span> · the models that run on your computer"><span>AI locale</span> · i modelli che girano sul tuo computer</figcaption>
+    </figure>
+  </div>
+
+  <h2 data-en="Desktop">Scrivania</h2>
+  <div class="grid two">
+    <figure>
+      <a href="app-launcher.webp"><img src="app-launcher-640.webp" srcset="app-launcher-640.webp 640w, app-launcher-1280.webp 1280w, app-launcher.webp 2560w" sizes="(max-width: 560px) 100vw, 600px" alt="Il menu delle app a tutto schermo di ZETA RAYS OS, con la ricerca e le categorie" data-en-alt="The full-screen app menu of ZETA RAYS OS, with search and categories" loading="lazy" decoding="async" width="2560" height="1600"></a>
+      <figcaption data-en="<span>App menu</span> · every app, with search"><span>Menu delle app</span> · tutte le app, con la ricerca</figcaption>
+    </figure>
+    <figure>
+      <a href="control-center.webp"><img src="control-center-640.webp" srcset="control-center-640.webp 640w, control-center-1280.webp 1280w, control-center.webp 2560w" sizes="(max-width: 560px) 100vw, 600px" alt="Il centro di controllo sopra la scrivania con lo sfondo Piramide nera: rete, Bluetooth, non disturbare, VPN, luce notturna, tema e modalità ospite di ZETA" data-en-alt="The control center over the desktop with the Black pyramid wallpaper: network, Bluetooth, do not disturb, VPN, night light, theme and ZETA guest mode" loading="lazy" decoding="async" width="2560" height="1600"></a>
+      <figcaption data-en="<span>Control center</span> · network, night light, theme and guest mode"><span>Centro di controllo</span> · rete, luce notturna, tema e modalità ospite</figcaption>
+    </figure>
+    <figure>
+      <a href="settings-appearance-accent.webp"><img src="settings-appearance-accent-640.webp" srcset="settings-appearance-accent-640.webp 640w, settings-appearance-accent-1280.webp 1280w, settings-appearance-accent.webp 2560w" sizes="(max-width: 560px) 100vw, 600px" alt="Impostazioni, pagina Aspetto: i cinque colori d'accento e la galleria degli sfondi con le piramidi" data-en-alt="Settings, Appearance page: the five accent colors and the wallpaper gallery with the pyramids" loading="lazy" decoding="async" width="2560" height="1600"></a>
+      <figcaption data-en="<span>Appearance</span> · five accent colors and the wallpapers"><span>Aspetto</span> · cinque colori d'accento e gli sfondi</figcaption>
+    </figure>
+  </div>
+
+  <h2 data-en="More wallpapers (4K)">Altri sfondi (4K)</h2>
+  <p class="lead" data-en="The six pyramids are on the home page. All of them are in the system, in Settings › Appearance, or ask ZETA: “set the red logo wallpaper”.">Le sei piramidi sono nella pagina principale. Nel sistema ci sono tutti, in Impostazioni › Aspetto, oppure lo chiedi a ZETA: «metti lo sfondo logo rosso».</p>
+  <!-- The wallpapers of the system that are not on the home page, in the
+       order of Settings › Appearance (names as in wallpapers.py). The
+       thumbnail is enough for the grid; the 4K file is the link target and
+       the choice for high-density screens. -->
+  <div class="grid three">
+    <figure>
+      <a href="/wallpapers/zeta-blue.jpg"><img src="/wallpapers/thumbnails/zeta-blue.jpg" srcset="/wallpapers/thumbnails/zeta-blue.jpg 800w, /wallpapers/zeta-blue.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: Logo blu su nero" data-en-alt="ZETA RAYS wallpaper: Blue logo on black" loading="lazy" decoding="async" width="800" height="450"></a>
+      <figcaption><span data-en="Blue logo">Logo blu</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-red.jpg"><img src="/wallpapers/thumbnails/zeta-red.jpg" srcset="/wallpapers/thumbnails/zeta-red.jpg 800w, /wallpapers/zeta-red.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: Logo rosso su nero" data-en-alt="ZETA RAYS wallpaper: Red logo on black" loading="lazy" decoding="async" width="800" height="450"></a>
+      <figcaption><span data-en="Red logo">Logo rosso</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-green.jpg"><img src="/wallpapers/thumbnails/zeta-green.jpg" srcset="/wallpapers/thumbnails/zeta-green.jpg 800w, /wallpapers/zeta-green.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: Logo verde su nero" data-en-alt="ZETA RAYS wallpaper: Green logo on black" loading="lazy" decoding="async" width="800" height="450"></a>
+      <figcaption><span data-en="Green logo">Logo verde</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-purple.jpg"><img src="/wallpapers/thumbnails/zeta-purple.jpg" srcset="/wallpapers/thumbnails/zeta-purple.jpg 800w, /wallpapers/zeta-purple.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: Logo viola su nero" data-en-alt="ZETA RAYS wallpaper: Purple logo on black" loading="lazy" decoding="async" width="800" height="450"></a>
+      <figcaption><span data-en="Purple logo">Logo viola</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-white.jpg"><img src="/wallpapers/thumbnails/zeta-white.jpg" srcset="/wallpapers/thumbnails/zeta-white.jpg 800w, /wallpapers/zeta-white.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: Logo bianco su nero" data-en-alt="ZETA RAYS wallpaper: White logo on black" loading="lazy" decoding="async" width="800" height="450"></a>
+      <figcaption><span data-en="White logo">Logo bianco</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-circuit-core.jpg"><img src="/wallpapers/thumbnails/zeta-circuit-core.jpg" srcset="/wallpapers/thumbnails/zeta-circuit-core.jpg 1600w, /wallpapers/zeta-circuit-core.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: il simbolo di ZETA RAYS illuminato al centro di un tunnel di circuiti blu e viola" data-en-alt="ZETA RAYS wallpaper: the glowing ZETA RAYS symbol at the heart of a tunnel of blue and purple circuits" loading="lazy" decoding="async" width="1600" height="900"></a>
+      <figcaption><span data-en="Circuit core">Nucleo</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-fortress.jpg"><img src="/wallpapers/thumbnails/zeta-fortress.jpg" srcset="/wallpapers/thumbnails/zeta-fortress.jpg 800w, /wallpapers/zeta-fortress.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: una fortezza futuristica su una montagna al tramonto, con il simbolo di ZETA RAYS acceso sul portone" data-en-alt="ZETA RAYS wallpaper: a futuristic fortress on a mountain at dusk, the ZETA RAYS symbol lit on its gate" loading="lazy" decoding="async" width="800" height="450"></a>
+      <figcaption><span data-en="Fortress">Fortezza</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-watch.jpg"><img src="/wallpapers/thumbnails/zeta-watch.jpg" srcset="/wallpapers/thumbnails/zeta-watch.jpg 800w, /wallpapers/zeta-watch.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: robot di guardia in una città al neon sotto la pioggia, davanti a un muro con il simbolo di ZETA RAYS" data-en-alt="ZETA RAYS wallpaper: guard robots in a rainy neon city in front of a wall with the ZETA RAYS symbol" loading="lazy" decoding="async" width="800" height="450"></a>
+      <figcaption><span data-en="Watch">Sentinella</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-goddess.jpg"><img src="/wallpapers/thumbnails/zeta-goddess.jpg" srcset="/wallpapers/thumbnails/zeta-goddess.jpg 1600w, /wallpapers/zeta-goddess.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: una figura olografica con sei braccia, in luce viola, seduta sotto il logo di ZETA RAYS su fondo nero" data-en-alt="ZETA RAYS wallpaper: a holographic six-armed figure in purple light sitting under the ZETA RAYS logo on black" loading="lazy" decoding="async" width="1600" height="900"></a>
+      <figcaption><span data-en="Goddess">Dea</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-rays.jpg"><img src="/wallpapers/thumbnails/zeta-rays.jpg" srcset="/wallpapers/thumbnails/zeta-rays.jpg 1600w, /wallpapers/zeta-rays.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: raggi di luce nei colori d'accento dietro il simbolo di ZETA RAYS" data-en-alt="ZETA RAYS wallpaper: rays of light in the accent colors behind the ZETA RAYS symbol" loading="lazy" decoding="async" width="1600" height="900"></a>
+      <figcaption><span data-en="Rays">Raggi</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-blue-waves.jpg"><img src="/wallpapers/thumbnails/zeta-blue-waves.jpg" srcset="/wallpapers/thumbnails/zeta-blue-waves.jpg 800w, /wallpapers/zeta-blue-waves.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: onde di luce blu su fondo blu scuro, con il logo di ZETA RAYS al centro" data-en-alt="ZETA RAYS wallpaper: glowing blue waves of light on a dark blue background with the ZETA RAYS logo in the center" loading="lazy" decoding="async" width="800" height="450"></a>
+      <figcaption><span data-en="Blue waves">Onde blu</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-green-circuits.jpg"><img src="/wallpapers/thumbnails/zeta-green-circuits.jpg" srcset="/wallpapers/thumbnails/zeta-green-circuits.jpg 800w, /wallpapers/zeta-green-circuits.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: piste di circuiti verdi e flussi di dati, con il logo di ZETA RAYS al centro" data-en-alt="ZETA RAYS wallpaper: green circuit traces and data streams with the ZETA RAYS logo in the center" loading="lazy" decoding="async" width="800" height="450"></a>
+      <figcaption><span data-en="Green circuits">Circuiti verdi</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-red-waves.jpg"><img src="/wallpapers/thumbnails/zeta-red-waves.jpg" srcset="/wallpapers/thumbnails/zeta-red-waves.jpg 800w, /wallpapers/zeta-red-waves.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: onde di luce rossa su fondo nero" data-en-alt="ZETA RAYS wallpaper: flowing red light waves on black" loading="lazy" decoding="async" width="800" height="450"></a>
+      <figcaption><span data-en="Red waves">Onde rosse</span></figcaption>
+    </figure>
+    <figure>
+      <a href="/wallpapers/zeta-terminal.jpg"><img src="/wallpapers/thumbnails/zeta-terminal.jpg" srcset="/wallpapers/thumbnails/zeta-terminal.jpg 800w, /wallpapers/zeta-terminal.jpg 3840w" sizes="(max-width: 560px) 100vw, 400px" alt="Sfondo ZETA RAYS: disegno in stile terminale ASCII con la scritta ZETA RAYS OS e le informazioni sul sistema" data-en-alt="ZETA RAYS wallpaper: ASCII-style terminal art with the words ZETA RAYS OS and system build information" loading="lazy" decoding="async" width="800" height="450"></a>
+      <figcaption><span data-en="Terminal">Terminale</span></figcaption>
+    </figure>
+  </div>
+
+  <p class="back"><a href="/" data-en="Back to the home page">Torna alla pagina principale</a><span class="sep"> · </span><a href="/#download" data-en="Download ZETA RAYS">Scarica ZETA RAYS</a></p>
+</main>
+
+<footer>
+  <span>© 2026 ZETA RAYS · <span data-en="Free, minimal, secure, intelligent">Libero, minimale, sicuro, intelligente</span></span>
+  <span><a href="/">zetarays.org</a></span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  // Language: the same switch and the same remembered choice as the home page
+  var btnIt = document.getElementById("lang-it"), btnEn = document.getElementById("lang-en"),
+      nodes = document.querySelectorAll("[data-en]"),
+      altTexts = document.querySelectorAll("[data-en-alt]");
+  function setLang(lang){
+    var en = lang === "en";
+    nodes.forEach(function(el){
+      if(el.dataset.it === undefined) el.dataset.it = el.innerHTML;
+      el.innerHTML = en ? el.dataset.en : el.dataset.it;
+    });
+    altTexts.forEach(function(el){
+      if(el.dataset.itAlt === undefined) el.dataset.itAlt = el.alt;
+      el.alt = en ? el.dataset.enAlt : el.dataset.itAlt;
+    });
+    btnIt.setAttribute("aria-pressed", String(!en));
+    btnEn.setAttribute("aria-pressed", String(en));
+    document.documentElement.lang = lang;
+    document.title = en ? "ZETA RAYS OS 5.0: screenshots of the local AI, security and desktop" : "ZETA RAYS OS 5.0: screenshot dell'AI locale, della sicurezza e della scrivania";
+    try{ localStorage.setItem("zr-lang", lang); }catch(e){}
+  }
+  btnIt.addEventListener("click", function(){ setLang("it"); });
+  btnEn.addEventListener("click", function(){ setLang("en"); });
+  var choice = null;
+  try{ choice = localStorage.getItem("zr-lang"); }catch(e){}
+  setLang(choice === "it" ? "it" : "en");
+})();
+</script>
+
+</body>
+</html>

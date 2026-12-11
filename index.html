@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZETA RAYS OS</title>
-<meta name="description" content="A free, minimal operating system with security tools and a local artificial intelligence.">
+<meta name="description" content="ZETA RAYS OS 5.0. Intelligence, living with you: a new kind of operating system, private by design and intelligent at its core. ZETA listens, answers in her own voice and gets things done, always with Undo. No account, no subscription.">
 <meta name="theme-color" content="#08080A">
 <link rel="canonical" href="https://zetarays.org/">
 
@@ -23,15 +23,15 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:url" content="https://zetarays.org/">
-<meta property="og:title" content="ZETA RAYS OS">
-<meta property="og:description" content="A free, minimal operating system with security tools and a local artificial intelligence that works with no account and no Internet.">
+<meta property="og:title" content="ZETA RAYS OS 5.0 · Intelligence, living with you">
+<meta property="og:description" content="ZETA RAYS OS 5.0. Intelligence, living with you: a new kind of operating system, private by design and intelligent at its core. ZETA listens, answers in her own voice and gets things done, always with Undo. No account, no subscription.">
 <meta property="og:image" content="https://zetarays.org/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ZETA RAYS OS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ZETA RAYS OS">
-<meta name="twitter:description" content="A free, minimal operating system with a local artificial intelligence.">
+<meta name="twitter:title" content="ZETA RAYS OS 5.0 · An intelligence that lives with you">
+<meta name="twitter:description" content="ZETA RAYS 5.0, born around AI: ZETA listens, speaks and gets things done for you. No account, no subscription.">
 <meta name="twitter:image" content="https://zetarays.org/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -209,7 +209,7 @@
   .hero{padding-top:clamp(56px,9vw,104px); padding-bottom:clamp(64px,10vw,116px); border-top:0;
     display:grid; grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);
     gap:clamp(24px,5vw,72px); align-items:center}
-  .hero-text{max-width:46ch}
+  .hero-text{min-width:0}
   .hero .sym{width:100%; max-width:260px; height:auto; color:var(--accent); display:block;
     margin-left:auto; filter:drop-shadow(0 0 60px rgba(var(--accent-rgb),.42))}
   /* the product name never breaks in the middle */
@@ -221,11 +221,15 @@
     letter-spacing:.1em; text-transform:uppercase; margin-top:18px}
   .hero .ratio{max-width:46ch; margin:26px 0 0; color:var(--ink-dim); font-size:clamp(15px,1.9vw,17px)}
   .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:36px}
+  .hero .pillars{font-family:var(--mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--ink-dim); margin:30px 0 0}
+  @media (max-width:560px){ .hero .pillars{font-size:11px; letter-spacing:.1em; white-space:nowrap} }
+  @media (max-width:360px){ .hero .pillars{letter-spacing:.05em} }
   .btn-ghost{border:1px solid var(--line-2); color:var(--ink); padding:10px 18px; border-radius:10px;
     text-decoration:none; font-size:14px; font-family:var(--mono); letter-spacing:.02em;
     display:inline-flex; align-items:center; justify-content:center; text-align:center}
   .btn-ghost:hover{border-color:var(--accent); color:var(--accent)}
-  .swatches{display:flex; gap:10px; align-items:center; margin-top:36px}
+  .swatches{display:flex; gap:10px; align-items:center; margin-top:26px}
   /* narrow: the brand mark stays on the right, next to the title (not
      above it): the title and the line below on the left, the symbol beside
      them, the rest below at full width */
@@ -236,10 +240,12 @@
     .hero h1{grid-column:1; grid-row:1; align-self:end}
     .hero .tag{grid-column:1; grid-row:2; align-self:start}
     .hero-mark{grid-column:2; grid-row:1 / span 2}
-    .hero .ratio, .hero-actions, .swatches{grid-column:1 / -1}
+    .hero .ratio, .hero-actions, .swatches, .hero .pillars{grid-column:1 / -1}
     .hero .sym{width:clamp(64px,22vw,120px); max-width:none}
   }
   @media (max-width:420px){ .hero h1{font-size:clamp(24px,7.4vw,30px)} }
+  /* the smallest phones (320 px): the name and the pillars stay inside the column */
+  @media (max-width:340px){ .hero h1{font-size:22px; letter-spacing:0} .hero .pillars{font-size:11px; letter-spacing:0} }
   .swatches .lbl{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
     color:var(--ink-faint); margin-right:4px}
   .sw{width:24px; height:24px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0;
@@ -250,7 +256,10 @@
   .grid{display:grid; gap:16px; margin-top:38px}
   .cols-3{grid-template-columns:repeat(3,1fr)}
   .cols-2{grid-template-columns:repeat(2,1fr)}
-  @media (max-width:820px){ .cols-3{grid-template-columns:1fr 1fr} }
+  /* tablets: two columns; an odd last card takes the full row instead of
+     leaving a hole beside it */
+  @media (max-width:820px){ .cols-3{grid-template-columns:1fr 1fr}
+    .cols-3 > :last-child:nth-child(odd){grid-column:1 / -1} }
   @media (max-width:560px){ .cols-3,.cols-2{grid-template-columns:1fr} }
   .card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px}
   .card h3{font-size:17px; margin-bottom:8px; letter-spacing:.01em}
@@ -296,21 +305,52 @@
   /* --- wallpapers --- */
   .wallpapers-title{font-size:17px; margin:44px 0 6px; letter-spacing:.01em}
   .wallpapers-note{color:var(--ink-dim); font-size:14.5px; margin:0}
-  .wallpapers{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:20px}
+  /* screenshots: real screens of the system, in a grid; the first is wide */
+  .shots{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:34px}
+  .shot{margin:0; background:#000; border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    display:flex; flex-direction:column}
+  .shot:hover{border-color:var(--line-2)}
+  .shot a{display:block; flex:1; background:#000}
+  .shot img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:top}
+  .shot.big, .shot.strip{grid-column:1 / -1}
+  .shot.big img, .shot.strip img{aspect-ratio:auto; object-fit:contain}
+  .shot figcaption{padding:11px 14px 12px; font-size:14px; color:var(--ink-dim); line-height:1.45;
+    border-top:1px solid var(--line); background:var(--surface)}
+  .shot figcaption b{display:block; font-family:var(--mono); font-size:11px; font-weight:400;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:3px}
+  .shots-more{margin-top:22px; text-align:center; font-family:var(--mono); font-size:13px}
+  .shots-more a{color:var(--accent); text-decoration:none}
+  .shots-more a:hover{text-decoration:underline}
+  @media (max-width:860px){ .shots{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .shots{grid-template-columns:1fr} }
+  @media (pointer:coarse), (max-width:700px){
+    .shots-more a{display:inline-flex; align-items:center; min-height:44px}
+  }
+  .wallpapers{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:12px; margin-top:20px}
   .wallpaper{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
   .wallpaper a{display:block; color:inherit; text-decoration:none}
   .wallpaper img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#000}
-  .wallpaper figcaption{display:flex; justify-content:space-between; align-items:center; gap:12px;
-    padding:12px 16px; font-size:14px; color:var(--ink)}
+  .wallpaper figcaption{display:flex; justify-content:space-between; align-items:center; gap:4px 10px;
+    flex-wrap:wrap; padding:10px 12px; font-size:13px; color:var(--ink)}
   .wallpaper figcaption span{font-family:var(--mono); font-size:12px; color:var(--ink-faint)}
   .wallpaper a:hover figcaption span{color:var(--accent)}
   .wallpaper:hover{border-color:var(--line-2)}
-  .wallpaper.featured{grid-column:1 / -1}
+  .wallpapers.pyramids{grid-template-columns:repeat(3,1fr)}
+  .wallpaper.featured{grid-column:span 2; grid-row:span 2}
+  /* two wide pictures fill the gallery's last rows evenly */
+  .wallpaper.wide{grid-column:span 2}
+  .wallpaper.wide img{aspect-ratio:32/9}
+  .wallpaper.featured a{height:100%; display:flex; flex-direction:column}
+  .wallpaper.featured img{flex:1; min-height:0; aspect-ratio:auto}
+  @media (max-width:560px){ .wallpaper.featured{grid-row:auto} .wallpaper.featured img{aspect-ratio:16/9} }
   .wallpapers.logos{grid-template-columns:repeat(5,1fr)}
   .wallpapers.logos img{aspect-ratio:16/9}
   @media (max-width:760px){ .wallpapers.logos{grid-template-columns:repeat(3,1fr)} }
   @media (max-width:560px){ .wallpapers.logos{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:560px){ .wallpapers:not(.logos){grid-template-columns:1fr} }
+  @media (max-width:760px){ .wallpapers:not(.logos){grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:560px){ .wallpapers:not(.logos){grid-template-columns:repeat(2,1fr)} }
+  /* phones: the whole picture is the download link, the name is enough */
+  @media (max-width:560px){ .wallpaper figcaption span, .wallpaper .cap span{display:none} .wallpapers.logos{grid-template-columns:repeat(3,1fr)} }
 
   .tools{display:flex; flex-wrap:wrap; gap:8px; margin-top:24px}
   .tool{font-family:var(--mono); font-size:12.5px; color:var(--ink-dim); background:var(--surface);
@@ -393,7 +433,7 @@
   footer .tm{max-width:80ch; line-height:1.7}
   .hidden-lang{display:none !important}
   /* --- contact --- */
-  .contacts{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:30px}
+  .contacts{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:30px}
   @media (max-width:640px){ .contacts{grid-template-columns:1fr} }
   .cbox{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
     display:flex; flex-direction:column; gap:7px}
@@ -453,6 +493,64 @@
     .animate .reveal, .animate .reveal.in-view{opacity:1; transform:none; transition:none}
   }
 
+  /* the tagline: two pairs of words; on phones one pair per line, so no
+     line starts or ends with a dash */
+  .hero .tag .g{white-space:nowrap}
+  @media (max-width:560px){ .hero .tag .g{display:block} .hero .tag .sep{display:none} }
+  /* names that must not break at their hyphens (licences, file names) */
+  .nw{white-space:nowrap}
+  /* phones: the five logos as 3 + 2, the last row centered */
+  @media (max-width:760px){
+    .wallpapers.logos{display:flex; flex-wrap:wrap; justify-content:center}
+    .wallpapers.logos .wallpaper{flex:0 0 calc((100% - 24px) / 3)}
+  }
+  /* --- touch screens: tap areas of about 44 px ---
+     The small controls (language, accent dots, the heart, the contact links)
+     keep their look; an invisible ::after enlarges the area a finger can hit.
+     .lang loses overflow:hidden (it would clip that area), so its two
+     buttons round their own outer corners. */
+  @media (pointer:coarse), (max-width:700px){
+    .lang{overflow:visible}
+    .lang button:first-child{border-radius:7px 0 0 7px}
+    .lang button:last-child{border-radius:0 7px 7px 0}
+    .lang button, .nav-support, .sw{position:relative}
+    .lang button::after{content:""; position:absolute; inset:-8px 0}
+    .lang button:first-child::after{left:-5px}
+    .lang button:last-child::after{right:-5px}
+    .hero-actions a{min-height:44px}
+    .nav-support::after{content:""; position:absolute; inset:-7px -3px}
+    .sw::after{content:""; position:absolute; inset:-5px}
+    .brand{padding-block:8px; margin-block:-8px}
+    .cval{display:block; padding-block:8px; margin-block:-8px}
+    .contact-form .cta{min-height:44px}
+  }
+
+  /* --- 5.0: the release built around AI --- */
+  .badge{display:inline-block; font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); border:1px solid rgba(var(--accent-rgb),.45);
+    background:rgba(var(--accent-rgb),.08); border-radius:999px; padding:6px 12px; margin:0 0 22px}
+  @media (max-width:760px){
+    .hero .badge{grid-column:1 / -1; grid-row:1; justify-self:start; letter-spacing:.06em; font-size:11px}
+    .hero h1{grid-row:2} .hero .tag{grid-row:3} .hero-mark{grid-row:2 / span 2}
+  }
+  .hero-mark{position:relative}
+  /* ZETA's face: particles that gather into the symbol (the plain symbol
+     stays when the animation can't or shouldn't run) */
+  .hero-mark canvas.face{display:none; width:100%; max-width:340px; aspect-ratio:1; margin-left:auto}
+  .hero-mark.alive canvas.face{display:block}
+  .hero-mark.alive .sym{display:none}
+  @media (max-width:760px){ .hero-mark canvas.face{width:clamp(88px,28vw,150px)} }
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:clamp(40px,6vw,64px)}
+  .stat{background:var(--bg); padding:20px 18px; display:flex; flex-direction:column; gap:4px}
+  .stat b{font-family:var(--display); font-size:clamp(24px,3.4vw,32px); font-weight:600; color:var(--ink);
+    letter-spacing:.01em}
+  .stat span{color:var(--ink-dim); font-size:13.5px}
+  @media (max-width:760px){ .stats{grid-template-columns:1fr 1fr} }
+  .note.safe{margin-top:22px; background:var(--surface); border:1px solid var(--line);
+    border-left:3px solid var(--accent); border-radius:12px; padding:18px 20px; color:var(--ink-dim);
+    font-size:14.5px}
+  .note.safe b{color:var(--ink)}
   /* Syne: one step bolder, close to the font of the online site */
   h1,h2,h3{font-weight:700}
 </style>
@@ -467,10 +565,10 @@
   <div class="wrap nav-in">
     <a class="brand" href="#top"><svg class="sym"><use href="#zeta-sym"/></svg><span>ZETA RAYS</span></a>
     <nav class="nav-links">
-      <a href="#zeta" data-en="AI">Intelligenza</a>
-      <a href="#security" data-en="Security">Sicurezza</a>
-      <a href="#desktop" data-en="Desktop">Desktop</a>
-      <a href="#legal" data-en="Licenses">Licenze</a>
+      <a href="#zeta" data-en="ZETA at work">ZETA al lavoro</a>
+      <a href="#face" data-en="Face and voice">Volto e voce</a>
+      <a href="#mind" data-en="Privacy">Privacy</a>
+      <a href="#system" data-en="System">Sistema</a>
       <a class="nav-support" href="https://www.paypal.com/pool/9sSHdLylmE?sr=wccr" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.2l-1.45-1.32C5.4 15.24 2 12.16 2 8.4 2 5.32 4.42 2.9 7.5 2.9c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 2.9C19.58 2.9 22 5.32 22 8.4c0 3.76-3.4 6.84-8.55 11.49z"/></svg>
         <span data-en="Support">Support</span>
@@ -488,16 +586,16 @@
   <!-- HERO -->
   <section class="hero wrap">
     <div class="hero-text">
+      <p class="badge" data-en="New in 5.0 · born around AI">Novità 5.0 · nato intorno all'AI</p>
       <h1>ZETA RAYS OS</h1>
-      <p class="tag" data-en="Free - minimal - secure - intelligent">Libero - minimale - sicuro - intelligente</p>
-      <p class="ratio" data-en="A free, minimal operating system: a clean black desktop, advanced security and pentesting tools, and a local AI, ZETA, that understands you and runs the computer for you.">
-        Un sistema operativo libero e minimale: una scrivania nera e pulita, strumenti avanzati di sicurezza e pentest, e un'intelligenza artificiale locale, ZETA, che ti capisce e fa funzionare il computer per te.
+      <p class="tag" data-en="<span class=g>Intelligence,</span><span class=sep> </span><span class=g>living with you.</span>"><span class=g>L'intelligenza</span><span class=sep> </span><span class=g>che vive con te.</span></p>
+      <p class="ratio" data-en="A new kind of operating system. Private by design. Intelligent at its core.">
+        Un nuovo tipo di sistema operativo. Privato per natura. Intelligente nel profondo.
       </p>
       <div class="hero-actions">
-        <a class="cta" href="#download" data-en="Download ZETA RAYS 4.5">Scarica ZETA RAYS 4.5</a>
-        <a class="btn-ghost" href="#zeta" data-en="Meet ZETA">Conosci ZETA</a>
-        <a class="btn-support" href="https://www.paypal.com/pool/9sSHdLylmE?sr=wccr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.2l-1.45-1.32C5.4 15.24 2 12.16 2 8.4 2 5.32 4.42 2.9 7.5 2.9c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 2.9C19.58 2.9 22 5.32 22 8.4c0 3.76-3.4 6.84-8.55 11.49z"/></svg><span data-en="Support">Support</span></a>
+        <a class="cta" href="#zeta" data-en="Discover ZETA">Scopri ZETA</a>
       </div>
+      <p class="pillars" data-en="Free · Minimal · Secure · Intelligent">Libero · Minimale · Sicuro · Intelligente</p>
       <div class="swatches" role="group" aria-label="Colore d'accento" data-en-aria="Accent color">
         <span class="lbl" data-en="Accent">Accento</span>
         <button class="sw" data-accent="#3A8DFF" style="background:#3A8DFF" aria-pressed="true" aria-label="Blu" data-en-aria="Blue"></button>
@@ -508,214 +606,178 @@
       </div>
     </div>
     <div class="hero-mark">
+      <canvas class="face" aria-hidden="true"></canvas>
       <svg class="sym" viewBox="0 0 230.83 206.18" aria-label="ZETA RAYS"><use href="#zeta-sym"/></svg>
     </div>
   </section>
 
-  <!-- SUMMARY -->
-  <section class="wrap" id="summary">
-    <p class="eyebrow" data-en="The idea">L'idea</p>
-    <h2 data-en="Few things, done well.">Poche cose, fatte bene.</h2>
-    <p class="lead" data-en="ZETA RAYS OS is built on the solid foundation of Debian GNU/Linux but doesn't look like it: no duplicates, no endless panels, no programs you'll never use. Just the essentials, refined down to the last detail, and it doesn't spy on you.">
-      ZETA RAYS OS poggia sulla solidità di Debian GNU/Linux ma non gli somiglia: niente doppioni, niente pannelli infiniti, niente programmi che non userai mai. Solo l'essenziale, curato in ogni dettaglio, e non ti spia.
+  <div class="wrap"><div class="stats" role="group" aria-label="ZETA in numeri" data-en-aria="ZETA in numbers">
+    <div class="stat"><b>182</b><span data-en="things she can do">cose che sa fare</span></div>
+    <div class="stat"><b>≈ 3 s</b><span data-en="and she answers aloud">e ti risponde a voce</span></div>
+    <div class="stat"><b>100%</b><span data-en="private, no account">privata, niente account</span></div>
+    <div class="stat"><b>8 GB</b><span data-en="of RAM is all she needs">di RAM le bastano</span></div>
+  </div></div>
+
+  <!-- ZETA AT WORK -->
+  <section class="wrap" id="zeta">
+    <p class="eyebrow" data-en="New in 5.0 · ZETA at work">Novità della 5.0 · ZETA al lavoro</p>
+    <h2 data-en="You think it. She does it.">Tu lo pensi. Lei lo fa.</h2>
+    <p class="lead" data-en="She doesn't stop at words: your apps, the terminal, your mail and your home network become her hands. You see every step, she asks your permission before anything that matters, and one word puts everything back as it was.">
+      Non si ferma alle parole: le tue app, il terminale, la posta e la rete di casa diventano le sue mani. Vedi ogni passo, prima di ciò che conta ti chiede il permesso, e una parola rimette tutto com'era.
+    </p>
+
+    <div class="term" aria-label="Esempio: ZETA al lavoro" data-en-aria="Example: ZETA at work">
+      <div class="term-bar"><i></i><i></i><i></i><span class="ttl">ZETA</span></div>
+      <div class="term-body">
+        <p class="q" data-en="create the folder Trip on the desktop, open it and then turn up the volume">crea la cartella Viaggio sul desktop, aprila e poi alza il volume</p>
+        <p class="a" data-en="<b>✓</b> Folder &ldquo;Trip&rdquo; created on the desktop<br><b>✓</b> Opened in Files<br><b>✓</b> Volume at 60%"><b>✓</b> Cartella «Viaggio» creata sul desktop<br><b>✓</b> Aperta in File<br><b>✓</b> Volume al 60%</p>
+        <p class="q" data-en="write &ldquo;See you Thursday&rdquo; in the Subject field and then press Send">scrivi «Ci vediamo giovedì» nel campo Oggetto e poi premi Invia</p>
+        <p class="a" data-en="A 2-step plan. Before sending, I check with you: <b>press &ldquo;Send&rdquo; in Thunderbird?</b>">Un piano di 2 passi. Prima di inviare te lo chiedo: <b>premo «Invia» in Thunderbird?</b></p>
+        <p class="q" data-en="who is connected to my network?">chi è connesso alla mia rete?</p>
+        <p class="a" data-en="<b>5 devices</b>: this one, the router, the printer and two phones.">I dispositivi sono <b>5</b>: questo, il router, la stampante e due telefoni.</p>
+      </div>
+    </div>
+
+    <div class="grid cols-3">
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h10M4 18h7"/><path d="M16 11l2 2 4-4"/></svg>
+        <h3 data-en="One sentence, many steps">Una frase, tanti passi</h3>
+        <p data-en="Say it all at once: up to six steps, each with its own check mark. One confirmation for the whole plan, one &ldquo;undo&rdquo; to go back.">Dille tutto in una volta: fino a sei passi, ognuno con la sua spunta. Una conferma per l'intero piano, un «annulla» per tornare indietro.</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14h4"/><path d="M14 10l4 4-2 .5-.8 2z"/></svg>
+        <h3 data-en="Her hands in your apps">Le sue mani nelle tue app</h3>
+        <p data-en="She presses buttons, opens menus and writes in the fields of Firefox, Files and Thunderbird. Ask her &ldquo;what can I press?&rdquo; and she tells you what she sees.">Preme pulsanti, apre menu, scrive nei campi di Firefox, File e Thunderbird. Chiedile «cosa posso premere?» e ti dice cosa vede.</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>
+        <h3 data-en="The terminal, in words">Il terminale, a parole</h3>
+        <p data-en="Type &ldquo;df -h&rdquo; or ask &ldquo;how much space do I have left?&rdquo;. Commands that only read, she runs herself; those that change the system open in front of you, and you type the password.">Scrivi «df -h» o chiedi «quanto spazio mi resta?». I comandi che leggono soltanto li esegue lei; quelli che cambiano il sistema si aprono davanti a te, e la password la scrivi tu.</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <h3 data-en="Your mail">La tua posta</h3>
+        <p data-en="&ldquo;Any new email?&rdquo;, &ldquo;read the one from Marco&rdquo;, &ldquo;reply to him&rdquo;. She prepares the reply as a draft: the last word, and the Send button, stay yours.">«Ho nuove email?», «leggi quella di Marco», «rispondigli». La risposta te la prepara come bozza: l'ultima parola, e il pulsante Invia, restano tuoi.</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/></svg>
+        <h3 data-en="Guardian of your network">Custode della rete</h3>
+        <p data-en="&ldquo;Is my network safe?&rdquo; and she checks the firewall, the open services and who is knocking from outside. She shuts the door on an intruder when you ask, never on your home network.">«La mia rete è sicura?» e lei controlla firewall, servizi aperti e chi bussa da fuori. Chiude la porta a un intruso quando lo chiedi, mai alla tua rete di casa.</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+        <h3 data-en="Quick on the uptake">Capisce al volo</h3>
+        <p data-en="After a command, &ldquo;close it&rdquo;, &ldquo;do it again&rdquo; or &ldquo;Firefox too&rdquo; is enough. After the weather, &ldquo;and tomorrow?&rdquo;.">Dopo un comando bastano «chiudilo», «rifallo», «anche Firefox». Dopo il meteo, «e domani?».</p>
+      </div>
+    </div>
+
+    <div class="note safe" data-en="<b>Safe by design.</b> Buttons that send, buy, pay or delete are always confirmed, and the card names the real button. ZETA types only in the window she found, while it is in front; she never touches password fields or the lock screen. In guest mode the terminal and the firewall are closed.">
+      <b>Sicura per natura.</b> I pulsanti che inviano, comprano, pagano o cancellano chiedono sempre conferma, e la scheda dice il nome vero del pulsante. ZETA scrive solo nella finestra che ha trovato, mentre è in primo piano; non tocca mai i campi delle password né il blocco schermo. In modalità ospite il terminale e il firewall sono chiusi.
+    </div>
+  </section>
+
+  <!-- FACE AND VOICE -->
+  <section class="wrap" id="face">
+    <p class="eyebrow" data-en="New in 5.0 · a face and a voice">Novità della 5.0 · un volto e una voce</p>
+    <h2 data-en="She has a face. And a voice.">Ha un volto. E una voce.</h2>
+    <p class="lead" data-en="Thousands of particles: at rest they form the ZETA RAYS symbol, when she speaks they become the wave of her voice, and they take the shape of what she does.">
+      Migliaia di particelle: a riposo formano il simbolo di ZETA RAYS, quando parla diventano l'onda della sua voce, e prendono la forma di quello che fa.
     </p>
     <div class="grid cols-3">
       <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        <h3 data-en="Essential">Essenziale</h3>
-        <p data-en="One coherent black desktop, one accent color across the whole interface, a bottom dock with only the apps that matter. Boots in seconds, stays light.">Una sola scrivania nera e coerente, un colore d'accento su tutta l'interfaccia, un dock in basso con solo le app che servono. Parte in pochi secondi, resta leggero.</p>
+        <h3 data-en="Talk to her">Le parli</h3>
+        <p data-en="Super + J, and the conversation begins: she answers aloud and turns back to listen, like a person. Five new natural voices; &ldquo;Hey ZETA&rdquo; only if you want it.">Super + J, e la conversazione comincia: ti risponde a voce e torna ad ascoltarti, come una persona. Cinque nuove voci naturali; «Ehi ZETA» solo se lo vuoi tu.</p>
       </div>
       <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        <h3 data-en="Built for security">Fatto per la sicurezza</h3>
-        <p data-en="Professional pentesting and ethical hacking tools ready to go, a Security center, and a real-time Monitor of network, connections and processes.">Strumenti professionali di pentest ed ethical hacking già pronti, un centro Sicurezza e un Monitor in tempo reale di rete, connessioni e processi.</p>
+        <h3 data-en="Happy or sorry">Contenta o dispiaciuta</h3>
+        <p data-en="When something works her voice lights up and a tick appears on her face; when it doesn't, she tells you gently, in cooler colors. You hear her, and you see her.">Quando qualcosa riesce, la sua voce si accende e sul volto appare una spunta; quando non riesce, te lo dice piano, con colori più freddi. La senti, e la vedi.</p>
       </div>
       <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/><path d="M18.5 15.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>
-        <h3 data-en="A real AI: ZETA">Un'AI vera: ZETA</h3>
-        <p data-en="Not a chatbot bolted on top, but an assistant that acts on the computer and runs entirely on it. Your conversations stay on the machine: only questions about current facts are looked up on Wikipedia, and you can turn that off.">Non un chatbot incollato sopra, ma un assistente che agisce sul computer e gira tutto in locale. Le conversazioni restano sulla macchina: solo le domande su fatti attuali vengono cercate su Wikipedia, e puoi disattivarlo.</p>
+        <h3 data-en="ZETA mode">Modalità ZETA</h3>
+        <p data-en="Super + Shift + J, and she takes the whole stage: her face, the conversation, what she opened and what she did, with Undo.">Super + Maiusc + J, e prende tutta la scena: il suo volto, la conversazione, quello che ha aperto e quello che ha fatto, con Annulla.</p>
       </div>
     </div>
   </section>
 
-  <!-- ZETA / AI -->
-  <section class="wrap" id="zeta">
-    <p class="eyebrow" data-en="ZETA Core · local AI">ZETA Core · AI locale</p>
-    <h2 data-en="Talk to your computer. It answers, and acts.">Parla col computer. Ti risponde, e agisce.</h2>
-    <p class="lead" data-en="ZETA understands natural language and actually operates the system: apps and windows, files and folders, settings, volume, Wi-Fi, Bluetooth, the dock. After every action it checks the real state of the system, and it only says &ldquo;done&rdquo; when it is true. Deleting, installing and shutting down ask for confirmation, showing exactly what will be touched.">
-      ZETA capisce il linguaggio naturale e fa funzionare davvero il sistema: app e finestre, file e cartelle, impostazioni, volume, Wi-Fi, Bluetooth, il dock. Dopo ogni azione controlla lo stato vero del sistema, e dice «fatto» solo se è vero. Eliminare, installare e spegnere chiedono conferma, mostrando esattamente che cosa verrà toccato.
+  <!-- MEMORY AND PRIVACY -->
+  <section class="wrap" id="mind">
+    <p class="eyebrow" data-en="ZETA · local AI">ZETA · AI locale</p>
+    <h2 data-en="She knows you. She stays yours.">Ti conosce. Resta tua.</h2>
+    <p class="lead" data-en="Two AI models, the voices and the memory live inside the system. No account, no subscription: what you say to each other stays between you.">
+      Due modelli di AI, le voci e la memoria vivono dentro il sistema. Nessun account, nessun abbonamento: quello che vi dite resta tra voi.
     </p>
-
-    <div class="term" aria-label="Esempio di conversazione con ZETA" data-en-aria="Example conversation with ZETA">
-      <div class="term-bar"><i></i><i></i><i></i><span class="ttl">ZETA</span></div>
-      <div class="term-body">
-        <p class="q" data-en="how much memory am I using?">quanta memoria sto usando?</p>
-        <p class="a" data-en="Memory <b>1.3 GB used of 8.3</b> (15%), 7.0 GB free.">Memoria <b>1.3 GB usati su 8.3</b> (15%), 7.0 GB liberi.</p>
-        <p class="q" data-en="create a folder called trips on the desktop, then open it">crea una cartella viaggi sulla scrivania e poi aprila</p>
-        <p class="a" data-en="Created the folder <b>~/Desktop/trips</b>. Opened the folder ~/Desktop/trips.">Ho creato la cartella <b>~/Scrivania/viaggi</b>. Ho aperto la cartella ~/Scrivania/viaggi.</p>
-        <p class="q" data-en="close Firefox">chiudi Firefox</p>
-        <p class="a" data-en="<b>Firefox is closed.</b>"><b>Firefox è chiuso.</b></p>
-        <p class="q" data-en="is something slowing the computer down?">c'è qualcosa che rallenta il computer?</p>
-        <p class="a" data-en="Using the most CPU: firefox-esr 14% CPU, Hyprland 3% CPU.">Usano più CPU: firefox-esr 14% CPU, Hyprland 3% CPU.</p>
+    <div class="grid cols-3">
+      <div class="card">
+        <h3 data-en="She remembers you">Si ricorda di te</h3>
+        <p data-en="Your name, your town, what you like, reminders and alarms. Settings shows everything she knows, and you delete it whenever you want.">Il tuo nome, la tua città, i tuoi gusti, promemoria e sveglie. In Impostazioni vedi tutto quello che sa e lo cancelli quando vuoi.</p>
+      </div>
+      <div class="card">
+        <h3 data-en="She finds everything">Trova tutto</h3>
+        <p data-en="She searches inside your files by meaning too: &ldquo;lease contract&rdquo; also finds the file that says &ldquo;rental agreement&rdquo;. And she reads what is on your screen.">Cerca dentro i tuoi file anche per significato: «contratto dell'affitto» trova anche il file che parla di «locazione». E legge quello che hai sullo schermo.</p>
+      </div>
+      <div class="card">
+        <h3 data-en="Nothing slips out">Niente esce</h3>
+        <p data-en="Only what you ask her to look up outside goes out, like the weather. And with one switch in Settings, not even that.">Esce solo ciò che le chiedi di cercare fuori, come il meteo. E con un interruttore in Impostazioni, nemmeno quello.</p>
       </div>
     </div>
-
-    <div class="grid cols-2">
-      <div class="card">
-        <h3 data-en="Only on your computer">Solo sul tuo computer</h3>
-        <p data-en="ZETA uses only AI models that run on your computer, via Ollama, also offline: no account, no API key, no online AI service, no tracking. The model is chosen for your computer (8, 16, 32 or 64 GB, low-power mini PC). Answers are written and read aloud together, with a natural female voice in Italian and English. ZETA remembers only what you ask, in a file only you can read, and you can see and delete every memory.">ZETA usa solo modelli di intelligenza artificiale che girano sul tuo computer, tramite Ollama, anche senza rete: nessun account, nessuna chiave API, nessun servizio di AI online, nessun tracciamento. Il modello è scelto per il tuo computer (8, 16, 32 o 64 GB, mini PC a basso consumo). Le risposte vengono scritte e lette ad alta voce insieme, con una voce femminile naturale in italiano e in inglese. ZETA ricorda solo quello che chiedi tu, in un file che puoi leggere solo tu, e puoi vedere e cancellare ogni ricordo.</p>
-      </div>
-      <div class="card">
-        <h3 data-en="Controlled and honest">Controllata e onesta</h3>
-        <p data-en="Actions have risk levels; destructive ones ask first, ZETA never runs arbitrary commands or gets unrestricted administrator access, and every action is logged with passwords hidden. For current facts ZETA uses a verified reference with its date, or looks the question up on Wikipedia if you allow it; when it cannot verify, it says so instead of guessing.">Le azioni hanno livelli di rischio; quelle distruttive chiedono conferma, ZETA non esegue mai comandi arbitrari né ha accesso libero da amministratore, e ogni azione è registrata con le password nascoste. Per i fatti attuali ZETA usa un riferimento verificato con la sua data, oppure cerca la domanda su Wikipedia se lo permetti; quando non può verificare lo dice, invece di tirare a indovinare.</p>
-      </div>
-      <div class="card">
-        <h3 data-en="It sees the screen, it reads your files">Vede lo schermo, legge i tuoi file</h3>
-        <p data-en="Ask &ldquo;what's on my screen?&rdquo; or &ldquo;translate what I'm looking at&rdquo;. In Files, right-click a text, a PDF or an office document and choose Ask ZETA to Summarize. The picture of the window and the file are read on your computer, and nothing is sent anywhere.">Chiedi «cosa c'è sullo schermo?» o «traduci quello che sto guardando». In File fai click con il tasto destro su un testo, un PDF o un documento d'ufficio e scegli Chiedi a ZETA di riassumere. L'immagine della finestra e il file vengono letti sul tuo computer, e nulla viene inviato altrove.</p>
-      </div>
-      <div class="card">
-        <h3 data-en="ZETA CORE, the engine">ZETA CORE, il motore</h3>
-        <p data-en="Since 4.5 the model is run by ZETA CORE: the same llama.cpp engine Ollama uses, with the same settings, started for your user on a private channel with no network port. It keeps the start of the conversation on disk, so after a pause the first reply comes about three times sooner. On computers with 32 GB or more there is also Colibri, experimental, for large models. Settings › AI shows the plan for your computer and a check-up that finds problems and says how to fix them.">Dalla 4.5 il modello lo fa girare ZETA CORE: lo stesso motore llama.cpp che usa Ollama, con le stesse impostazioni, avviato per il tuo utente su un canale privato senza porte di rete. Conserva su disco l'inizio della conversazione, così dopo una pausa la prima risposta arriva circa tre volte prima. Sui computer con 32 GB o più c'è anche Colibri, sperimentale, per i modelli grandi. Impostazioni › AI mostra il piano per il tuo computer e un controllo che trova i problemi e dice come risolverli.</p>
-      </div>
-      <div class="card">
-        <h3 data-en="Commands in an instant">Comandi in un istante</h3>
-        <p data-en="Empty the trash, go to workspace 2, pause the music, next song, turn on the night light: ZETA understands them on its own, in milliseconds, without asking the model. Opening, closing and changing the volume also work in Spanish, French, Portuguese and German.">Svuota il cestino, vai allo spazio di lavoro 2, metti in pausa la musica, brano successivo, attiva la luce notturna: ZETA li capisce da solo, in millisecondi, senza chiedere al modello. Aprire, chiudere e cambiare il volume funzionano anche in spagnolo, francese, portoghese e tedesco.</p>
-      </div>
-      <div class="card">
-        <h3 data-en="A model for every computer">Un modello per ogni computer</h3>
-        <p data-en="Four tiers, by memory. With 8 GB and on low-power mini PCs Granite 4.2 3B, with 16 GB Qwen3 4B Instruct, the best Italian: both are in the image, and a comparison with the newest models confirmed them. With 32 and 64 GB, larger models are a one-click download. Settings › AI picks the right one and shows whether the AI runs on the processor or the graphics card. The AI service runs sandboxed: read-only system, no access to home folders. For questions about Linux ZETA reads the manual of the command on your computer and the ArchWiki, and shows the sources; Settings › AI lists what ZETA did.">Quattro livelli, secondo la memoria. Con 8 GB e sui mini PC a basso consumo Granite 4.2 3B, con 16 GB Qwen3 4B Instruct, l'italiano migliore: sono entrambi nell'immagine, e un confronto con i modelli più recenti li ha confermati. Con 32 e 64 GB, modelli più grandi si scaricano con un click. Impostazioni › AI sceglie quello giusto e mostra se l'AI usa il processore o la scheda grafica. Il servizio AI gira isolato: sistema in sola lettura, nessun accesso alle cartelle personali. Per le domande su Linux ZETA legge il manuale del comando sul tuo computer e l'ArchWiki, e mostra le fonti; Impostazioni › AI elenca cosa ha fatto ZETA.</p>
-      </div>
-    </div>
+    <p class="creds" data-en="Everything new in 5.0: <a href=&quot;release-notes.html&quot;>release notes</a>">Tutte le novità della 5.0: <a href="release-notes.html">note di rilascio</a></p>
   </section>
 
-  <!-- SECURITY -->
-  <section class="wrap" id="security">
-    <p class="eyebrow" data-en="Security &amp; pentest">Sicurezza &amp; pentest</p>
-    <h2 data-en="The tools, ready.">Gli strumenti, pronti.</h2>
-    <p class="lead" data-en="A Security center shows the real state of the system: firewall, disk encryption, updates, secure boot, app isolation, audit log, and gives concrete advice. The firewall is on by default. Tools come from the official Debian repositories.">
-      Un centro Sicurezza mostra lo stato reale del sistema: firewall, cifratura del disco, aggiornamenti, avvio sicuro, isolamento delle app, registro di controllo, e dà indicazioni concrete. Il firewall è attivo di default. Gli strumenti arrivano dai repository ufficiali di Debian.
+  <!-- SCREENSHOTS: real screens of the system (5.0, English interface,
+       captured in a test virtual machine); the full set is on /screenshots/.
+       WebP: the 640 px picture for the grid, the full size behind the link. -->
+  <section class="wrap" id="screens">
+    <p class="eyebrow" data-en="Screenshots · 5.0">Screenshot · 5.0</p>
+    <h2 data-en="Seeing is believing.">Vedere per credere.</h2>
+    <p class="lead" data-en="Real screens of ZETA RAYS OS 5.0, not mock-ups. Click one to see it at full size.">
+      Schermate vere di ZETA RAYS OS 5.0, non bozzetti. Fai click su una per vederla a grandezza piena.
     </p>
-    <p class="tag dot" style="margin-top:28px;color:var(--ink-faint)" data-en="Preinstalled">Preinstallati</p>
-    <div class="tools">
-      <span class="tool on">Nmap</span><span class="tool on">Masscan</span><span class="tool on">tcpdump</span>
-      <span class="tool on">tshark</span><span class="tool on">sqlmap</span><span class="tool on">ffuf</span>
-      <span class="tool on">gobuster</span><span class="tool on">John the Ripper</span><span class="tool on">hashcat</span>
-      <span class="tool on">Sleuth Kit</span><span class="tool on">foremost</span><span class="tool on">binwalk</span>
-      <span class="tool on">ExifTool</span><span class="tool on">GDB</span><span class="tool on">Lynis</span>
-      <span class="tool on">rkhunter</span><span class="tool on">ClamAV</span>
+    <div class="shots">
+      <figure class="shot big"><a href="screenshots/zeta-mode-ai-plan.webp"><img src="screenshots/zeta-mode-ai-plan-640.webp" srcset="screenshots/zeta-mode-ai-plan-640.webp 640w, screenshots/zeta-mode-ai-plan-1280.webp 1280w, screenshots/zeta-mode-ai-plan.webp 2560w" sizes="(max-width: 560px) 100vw, (max-width: 1080px) 100vw, 1080px" width="2560" height="1600" loading="lazy" decoding="async" alt="ZETA RAYS OS 5.0, modalità ZETA a tutto schermo: il volto di particelle a forma di piramide e un piano in due passi completato, con una spunta per ogni passo" data-en-alt="ZETA RAYS OS 5.0, ZETA mode in full screen: the particle face shaped as a pyramid and a two-step plan done, with a check mark for each step"></a><figcaption data-en="<b>ZETA mode</b>One sentence, two actions: the folder created and the volume turned up, each with its check mark. One word, and everything goes back."><b>Modalità ZETA</b>Una frase, due azioni: la cartella creata e il volume alzato, ognuna con la sua spunta. Una parola, e torna tutto com'era.</figcaption></figure>
+      <figure class="shot strip"><a href="screenshots/zeta-particle-face-accent-colors.webp"><img src="screenshots/zeta-particle-face-accent-colors-950.webp" srcset="screenshots/zeta-particle-face-accent-colors-950.webp 950w, screenshots/zeta-particle-face-accent-colors-1900.webp 1900w, screenshots/zeta-particle-face-accent-colors.webp 3800w" sizes="(max-width: 560px) 100vw, (max-width: 1080px) 100vw, 1080px" width="3800" height="600" loading="lazy" decoding="async" alt="Il volto di ZETA fatto di particelle nei cinque colori d'accento di ZETA RAYS OS: blu, rosso, verde, viola e bianco" data-en-alt="ZETA's particle face in the five accent colors of ZETA RAYS OS: blue, red, green, purple and white"></a><figcaption data-en="<b>Her face</b>Thousands of particles that take the accent color you choose: blue, red, green, purple or silver."><b>Il suo volto</b>Migliaia di particelle che prendono il colore d'accento che scegli: blu, rosso, verde, viola o argento.</figcaption></figure>
+      <figure class="shot"><a href="screenshots/zeta-core-ai-assistant.webp"><img src="screenshots/zeta-core-ai-assistant-640.webp" srcset="screenshots/zeta-core-ai-assistant-640.webp 640w, screenshots/zeta-core-ai-assistant-1280.webp 1280w, screenshots/zeta-core-ai-assistant.webp 2560w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 360px" width="2560" height="1600" loading="lazy" decoding="async" alt="La finestra di ZETA Core sulla scrivania di ZETA RAYS OS: ha creato la cartella Trip, che compare sulla scrivania, e ha alzato il volume" data-en-alt="The ZETA Core window on the ZETA RAYS OS desktop: she created the Trip folder, which appears on the desktop, and turned up the volume"></a><figcaption data-en="<b>ZETA Core</b>The folder appears on the desktop while she tells you."><b>ZETA Core</b>La cartella compare sulla scrivania mentre lei te lo dice.</figcaption></figure>
+      <figure class="shot"><a href="screenshots/zeta-network-guardian.webp"><img src="screenshots/zeta-network-guardian-640.webp" srcset="screenshots/zeta-network-guardian-640.webp 640w, screenshots/zeta-network-guardian-1280.webp 1280w, screenshots/zeta-network-guardian.webp 2560w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 360px" width="2560" height="1600" loading="lazy" decoding="async" alt="ZETA risponde alla domanda la mia rete è sicura: firewall acceso, SSH raggiungibile solo dalla rete locale, ZETA WATCH attivo, niente di sospetto" data-en-alt="ZETA answers is my network safe: firewall on, SSH reachable only from the local network, ZETA WATCH on, nothing suspicious"></a><figcaption data-en="<b>Network guardian</b>“Is my network safe?” Firewall, open services and who knocks from outside, in one answer."><b>Guardiana della rete</b>«La mia rete è sicura?» Firewall, servizi aperti e chi bussa da fuori, in una risposta.</figcaption></figure>
+      <figure class="shot"><a href="screenshots/zeta-terminal-in-words.webp"><img src="screenshots/zeta-terminal-in-words-640.webp" srcset="screenshots/zeta-terminal-in-words-640.webp 640w, screenshots/zeta-terminal-in-words-1280.webp 1280w, screenshots/zeta-terminal-in-words.webp 2560w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 360px" width="2560" height="1600" loading="lazy" decoding="async" alt="ZETA risponde alla domanda quanto spazio mi resta: 10 GB liberi su 25, usato il 56 per cento" data-en-alt="ZETA answers how much space do I have left: 10 GB free of 25, 56 percent used"></a><figcaption data-en="<b>The terminal, in words</b>“How much space do I have left?” She runs the command and answers in plain words."><b>Il terminale, a parole</b>«Quanto spazio mi resta?» Lancia lei il comando e ti risponde in parole semplici.</figcaption></figure>
+      <figure class="shot"><a href="screenshots/zeta-watch-security-alerts.webp"><img src="screenshots/zeta-watch-security-alerts-640.webp" srcset="screenshots/zeta-watch-security-alerts-640.webp 640w, screenshots/zeta-watch-security-alerts-1280.webp 1280w, screenshots/zeta-watch-security-alerts.webp 2560w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 360px" width="2560" height="1600" loading="lazy" decoding="async" alt="Impostazioni di ZETA RAYS OS, pagina ZETA WATCH: il monitoraggio attivo e cosa viene sorvegliato, accessi SSH, password, account, file importanti e rete" data-en-alt="ZETA RAYS OS Settings, ZETA WATCH page: monitoring on and what is watched, SSH logins, passwords, accounts, important files and network"></a><figcaption data-en="<b>ZETA WATCH</b>Watches logins, accounts, important files and new ports, and tells you at once."><b>ZETA WATCH</b>Sorveglia accessi, account, file importanti e porte nuove, e ti avvisa subito.</figcaption></figure>
+      <figure class="shot"><a href="screenshots/system-monitor.webp"><img src="screenshots/system-monitor-640.webp" srcset="screenshots/system-monitor-640.webp 640w, screenshots/system-monitor-1280.webp 1280w, screenshots/system-monitor.webp 2560w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 360px" width="2560" height="1600" loading="lazy" decoding="async" alt="ZETA RAYS Monitor: salute del sistema con CPU, RAM, GPU e disco, traffico di rete in tempo reale e stato di firewall, VPN e proxy" data-en-alt="ZETA RAYS Monitor: system health with CPU, RAM, GPU and disk, real-time network traffic and the state of firewall, VPN and proxy"></a><figcaption data-en="<b>Monitor</b>Network, processes and resources in real time, in one window."><b>Monitor</b>Rete, processi e risorse in tempo reale, in una sola finestra.</figcaption></figure>
+      <figure class="shot"><a href="screenshots/security-center.webp"><img src="screenshots/security-center-640.webp" srcset="screenshots/security-center-640.webp 640w, screenshots/security-center-1280.webp 1280w, screenshots/security-center.webp 2560w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 360px" width="2560" height="1600" loading="lazy" decoding="async" alt="Centro Sicurezza di ZETA RAYS OS: firewall, cifratura del disco, avvio sicuro, aggiornamenti, isolamento delle app e registro di controllo con il loro stato reale" data-en-alt="ZETA RAYS OS Security center: firewall, disk encryption, secure boot, updates, app isolation and audit log with their real state"></a><figcaption data-en="<b>Security</b>The real state of the system, without needless alarms."><b>Sicurezza</b>Lo stato vero del sistema, senza allarmi inutili.</figcaption></figure>
     </div>
-    <p class="tag" style="margin-top:22px;color:var(--ink-faint)" data-en="Installable in one click">Installabili con un click</p>
-    <div class="tools">
-      <span class="tool">Wireshark</span><span class="tool">Nikto</span><span class="tool">Hydra</span>
-      <span class="tool">Aircrack-ng</span><span class="tool">bettercap</span><span class="tool">Ettercap</span>
-      <span class="tool">Medusa</span><span class="tool">Reaver</span>
-    </div>
-
-    <div class="grid cols-2" style="margin-top:40px">
-      <div class="card">
-        <h3 data-en="ZETA WATCH">ZETA WATCH</h3>
-        <p data-en="Real-time security monitoring. It tells you at once about failed SSH logins, wrong passwords, logins as root, new user accounts and administrator rights, changes to the files that decide who can log in, new open ports and programs running from temporary folders. An address that keeps guessing the SSH password is blocked for an hour; your own local network never is. It wakes up only when something happens. A weekly rkhunter check, alerts on screen or read aloud, every switch in Settings. It reports what the system records: it is not an antivirus and does not promise to catch everything.">Sorveglianza di sicurezza in tempo reale. Ti avvisa subito di accessi SSH falliti, password sbagliate, accessi come root, nuovi account e permessi di amministratore, modifiche ai file che decidono chi può accedere, nuove porte aperte e programmi avviati da cartelle temporanee. Un indirizzo che continua a tentare la password SSH viene bloccato per un'ora; la tua rete locale mai. Si sveglia solo quando succede qualcosa. Controllo settimanale con rkhunter, avvisi sullo schermo o a voce, ogni interruttore in Impostazioni. Segnala ciò che il sistema registra: non è un antivirus e non promette di scoprire tutto.</p>
-      </div>
-      <div class="card">
-        <h3 data-en="Firewall &amp; SSH">Firewall e SSH</h3>
-        <p data-en="Settings shows what the firewall lets in. After installing, the SSH server is on for your local network only; one switch opens it to the internet too, and from there a password login needs at least 8 characters, or a key. Port 22, root never allowed over SSH, password guessing limited and blocked.">Le Impostazioni mostrano cosa lascia entrare il firewall. Dopo l'installazione il server SSH è acceso solo per la rete locale; un interruttore lo apre anche a internet, e da lì per entrare con la password servono almeno 8 caratteri, oppure una chiave. Porta 22, root mai ammesso via SSH, tentativi di password limitati e bloccati.</p>
-      </div>
-      <div class="card">
-        <h3 data-en="Files as administrator">File come amministratore</h3>
-        <p data-en="Before the password, a window lists what will happen. Right-click for Delete as Administrator (into an administrator trash, restorable for 7 days), New Folder, Permissions and Restore Items Deleted as Administrator. Copied files lose setuid and write-for-everyone, links are never followed, system folders, mounted disks and home folders are refused, and every operation is logged. New home folders are private.">Prima della password, una finestra elenca che cosa succederà. Con il tasto destro: Elimina come amministratore (in un cestino da amministratore, ripristinabile per 7 giorni), Nuova cartella, Permessi e Ripristina elementi eliminati come amministratore. Ai file copiati vengono tolti setuid e la scrittura per tutti, i collegamenti non vengono mai seguiti, cartelle di sistema, dischi montati e cartelle personali vengono rifiutati, e ogni operazione è registrata. Le nuove cartelle personali sono private.</p>
-      </div>
-      <div class="card">
-        <h3 data-en="System Monitor">Monitor di sistema</h3>
-        <p data-en="Twelve real-time sections: Overview, Traffic, Map, Network, VPN &amp; proxy, Firewall, Connections, Users, Security, Processes, Services, System. The Map can show where your active connections go: locating IP addresses is a choice, off by default.">Dodici sezioni in tempo reale: Panoramica, Traffico, Mappa, Rete, VPN e proxy, Firewall, Connessioni, Utenti, Sicurezza, Processi, Servizi, Sistema. La Mappa può mostrare dove vanno le tue connessioni: la posizione degli indirizzi IP è una scelta, spenta di default.</p>
-      </div>
-      <div class="card">
-        <h3 data-en="Honest by design">Onesto per costruzione</h3>
-        <p data-en="From Processes you can end a stuck program, with confirmation, and with a truthful result: if it doesn't respond, the Monitor says so instead of pretending. System processes are left untouched.">Dai Processi puoi chiudere un programma bloccato, con conferma, e con un esito veritiero: se non risponde, il Monitor lo dice invece di fingere. I processi di sistema restano intoccati.</p>
-      </div>
-    </div>
+    <p class="shots-more" data-en="<a href=&quot;screenshots/&quot;>All the screenshots and wallpapers</a>"><a href="screenshots/">Tutti gli screenshot e gli sfondi</a></p>
   </section>
 
-  <!-- DESKTOP -->
-  <section class="wrap" id="desktop">
-    <p class="eyebrow" data-en="The desktop">La scrivania</p>
-    <h2 data-en="Black, coherent, yours.">Nera, coerente, tua.</h2>
-    <div class="rows" id="desktop-rows">
-      <div class="row"><div class="k" data-en="Icons that stay put">Icone che restano al loro posto</div><div class="v" data-en="Desktop icons keep their place after a restart and when the screen resolution changes. Settings › Desktop &amp; Icons sets size, spacing, grid, names (font, size, any color, shadow), one or two clicks and reverse order, and shows or hides Home, Trash or single icons. When the desktop is full, the extra icons go into one &ldquo;+N&rdquo; cell instead of piling up.">Le icone del desktop restano al loro posto dopo un riavvio e quando cambia la risoluzione. Impostazioni › Desktop e icone regola dimensione, spaziatura, griglia, nomi (carattere, dimensione, qualsiasi colore, ombra), click singolo o doppio e ordine inverso, e mostra o nasconde Home, Cestino o singole icone. Quando la scrivania è piena, le icone in più finiscono in una sola casella «+N» invece di ammucchiarsi.</div></div>
-      <div class="row"><div class="k" data-en="Windows remember">Finestre che ricordano</div><div class="v" data-en="Every program opens again with the size and place it had when you closed it, on the same display. No window can stay off the screen: when a monitor is unplugged, its windows move to the main display. New windows open at most at 92% x 84% of the screen, then you can make them as large as you want.">Ogni programma si riapre con la dimensione e il posto che aveva quando l'hai chiuso, sullo stesso schermo. Nessuna finestra può restare fuori dallo schermo: quando scolleghi un monitor, le sue finestre passano allo schermo principale. Le nuove finestre si aprono al massimo al 92% x 84% dello schermo, poi puoi ingrandirle quanto vuoi.</div></div>
-      <div class="row"><div class="k" data-en="Users">Utenti</div><div class="v" data-en="Settings › Users adds people, changes passwords and administrator rights, renames and removes accounts, and shows who is logged in. Every password field has the eye button.">Impostazioni › Utenti aggiunge persone, cambia password e permessi di amministratore, rinomina ed elimina account e mostra chi è collegato. Ogni campo password ha il pulsante con l'occhio.</div></div>
-      <div class="row"><div class="k" data-en="Voices">Voci</div><div class="v" data-en="Natural voices that run on the computer: Sara, Nicola, Serena and Paola in Italian, Heart, Michael, George (British) and Lessac in English. ZETA speaks always, or only when you ask.">Voci naturali che funzionano sul computer: Sara, Nicola, Serena e Paola in italiano, Heart, Michael, George (britannico) e Lessac in inglese. ZETA parla sempre, o solo quando glielo chiedi.</div></div>
-      <div class="row"><div class="k" data-en="One accent, everywhere">Un accento, ovunque</div><div class="v" data-en="Blue, red, green, purple, white or a custom color tints borders, bar, launcher, notifications and wallpaper together. Light and dark theme, one key away: SUPER + T, or one click in the Control Center.">Blu, rosso, verde, viola, bianco o un colore personalizzato tinge insieme bordi, barra, launcher, notifiche e sfondo. Tema chiaro e tema scuro a un tasto di distanza: SUPER + T, o un click nel Centro di controllo.</div></div>
-      <div class="row"><div class="k" data-en="Windows &amp; workspaces">Finestre e spazi</div><div class="v" data-en="Wayland compositor (Hyprland): title bars with close, minimize, maximize; three workspaces; fluid animations that scale back automatically inside virtual machines.">Compositore Wayland (Hyprland): barre del titolo con chiudi, riduci, ingrandisci; tre spazi di lavoro; animazioni fluide che si alleggeriscono da sole nelle macchine virtuali.</div></div>
-      <div class="row"><div class="k" data-en="Snap layouts">Layout finestre</div><div class="v" data-en="Super + Shift + Left or Right puts the window on one half of the screen, Up maximizes it, Down puts it back. Super + Z opens the layouts: halves, thirds, quarters, centered; click a zone and the window fills it.">Super + Maiusc + Sinistra o Destra mette la finestra su metà dello schermo, Su la ingrandisce, Giù la rimette com'era. Super + Z apre i layout: metà, terzi, quarti, al centro; fai click su una zona e la finestra la riempie.</div></div>
-      <div class="row"><div class="k" data-en="Screenshots &amp; recording">Screenshot e registrazione</div><div class="v" data-en="Print opens a toolbar: area, window, full screen, record an area or the screen, pick a color, timer. Shift + Print captures the screen, Alt + Print the active window, Super + Shift + S an area, Super + Shift + R starts and stops a recording. Every capture is saved in Pictures › Screenshots and copied; its notification opens Edit (arrows, text, blur), Copy Text and Delete.">Stamp apre una barra: zona, finestra, schermo intero, registra una zona o lo schermo, preleva un colore, timer. Maiusc + Stamp cattura lo schermo, Alt + Stamp la finestra attiva, Super + Maiusc + S una zona, Super + Maiusc + R avvia e ferma una registrazione. Ogni cattura viene salvata in Immagini › Screenshots e copiata; dalla notifica: Modifica (frecce, testo, sfocatura), Copia testo ed Elimina.</div></div>
-      <div class="row"><div class="k" data-en="Clipboard &amp; emoji">Appunti ed emoji</div><div class="v" data-en="Super + V lists the last 100 things you copied, text and images, and pastes the one you pick. Passwords from password managers are never saved, and the history can be turned off. Super + . (period) inserts an emoji, with search.">Super + V elenca le ultime 100 cose che hai copiato, testi e immagini, e incolla quella che scegli. Le password dei gestori di password non vengono mai salvate, e la cronologia si può spegnere. Super + . (punto) inserisce un'emoji, con la ricerca.</div></div>
-      <div class="row"><div class="k" data-en="Quick Look">Anteprima rapida</div><div class="v" data-en="Select a file in Files or on the desktop and press Space: pictures, PDF pages, text, Office documents, video, audio, archives and folders open in a preview at once. Space or Esc closes it, Enter opens the file.">Seleziona un file in File o sulla scrivania e premi Spazio: immagini, pagine PDF, testo, documenti Office, video, audio, archivi e cartelle si aprono subito in anteprima. Spazio o Esc la chiudono, Invio apre il file.</div></div>
-      <div class="row"><div class="k" data-en="Night Light">Luce notturna</div><div class="v" data-en="Warmer colors in the evening: from sunset to sunrise (worked out on the computer from your time zone), always, or at the times you choose, with a slider for the warmth. In Settings › Displays and in the Control Center.">Colori più caldi la sera: dal tramonto all'alba (calcolati sul computer dal fuso orario), sempre, oppure negli orari che scegli, con un cursore per la temperatura. In Impostazioni › Schermi e nel Centro di controllo.</div></div>
-      <div class="row"><div class="k" data-en="Quick settings">Impostazioni rapide</div><div class="v" data-en="The Control Center puts Night Light, Do Not Disturb, Power Mode, Screenshot, Record and Clipboard one click away. Do Not Disturb still lets critical notifications through and shows a bell in the bar: one click on it lists what you missed.">Il Centro di controllo mette a un click Luce notturna, Non disturbare, Modalità di alimentazione, Screenshot, Registra e Appunti. Non disturbare lascia passare le notifiche critiche e mostra una campanella nella barra: un click elenca quelle che ti sei perso.</div></div>
-      <div class="row"><div class="k" data-en="Notifications per app">Notifiche per app</div><div class="v" data-en="Each app gets its own rule: normal, no sound, history only or muted. The history is grouped by app and stays after a restart.">Ogni app ha la sua regola: normale, senza suono, solo cronologia o silenziata. La cronologia è raggruppata per app e resta dopo il riavvio.</div></div>
-      <div class="row"><div class="k" data-en="Battery">Batteria</div><div class="v" data-en="On laptops, a warning at 10% and a critical notification at 5%.">Sui portatili, un avviso al 10% e una notifica critica al 5%.</div></div>
-      <div class="row"><div class="k" data-en="New in Settings">Novità nelle Impostazioni</div><div class="v" data-en="Power &amp; Battery (power mode, battery health, when the screen turns off, locks and sleeps, the power button), Keyboard &amp; Mouse, Date &amp; Time, Accessibility (screen reader, larger text, high contrast, zoom with Super + plus and minus, reduce motion) and Storage (what uses the space, and a cleanup). A search field above the list finds the right page, and Settings opens faster: each page is built only when you open it.">Alimentazione e batteria (modalità di alimentazione, salute della batteria, quando lo schermo si spegne, si blocca e va in sospensione, il tasto di accensione), Tastiera e mouse, Data e ora, Accessibilità (lettore dello schermo, testo più grande, contrasto elevato, zoom con Super + più e meno, animazioni ridotte) e Archiviazione (che cosa occupa lo spazio, e la pulizia). Un campo di ricerca sopra l'elenco trova la pagina giusta, e le Impostazioni si aprono prima: ogni pagina viene creata solo quando la apri.</div></div>
-      <div class="row"><div class="k" data-en="Backup">Backup</div><div class="v" data-en="Settings › Backup copies your personal files with Déjà Dup and takes system snapshots with Timeshift, if you want also before every system update: if an update goes wrong, you can bring the system back to how it was.">Impostazioni › Backup copia i tuoi file personali con Déjà Dup e crea istantanee del sistema con Timeshift, se vuoi anche prima di ogni aggiornamento: se un aggiornamento va storto, puoi riportare il sistema com'era.</div></div>
-      <div class="row"><div class="k" data-en="Updates without reinstalling">Aggiornamenti senza reinstallare</div><div class="v" data-en="Coming from 4.0? One file upgrades the system and keeps your files, apps, settings and data folders: see Download. With a NAS or a media server it checks every data disk before and after, and never touches network shares or the server. The ZETA RAYS updates also have their own signed package source and arrive in Software Update, like every other update.">Arrivi dalla 4.0? Un solo file aggiorna il sistema e conserva file, app, impostazioni e cartelle di dati: vedi Scarica. Con un NAS o un media server controlla ogni disco di dati prima e dopo, e non tocca mai le cartelle condivise in rete né il server. Gli aggiornamenti di ZETA RAYS hanno anche una propria fonte di pacchetti firmata e arrivano in Aggiornamento software, come tutti gli altri.</div></div>
-      <div class="row"><div class="k" data-en="Files &amp; search">File e ricerca</div><div class="v" data-en="File manager with thumbnails for images, PDFs and video. Search that indexes file contents too: text from PDFs and Office documents, and OCR from images. Filters for type, date and size (or type:pdf, after:2026-01, size:&gt;10M), matches in bold, Space for Quick Look. On AC power it updates within about 30 seconds when a file changes; the index is private, and you can exclude folders.">Gestore file con anteprime di immagini, PDF e video. Ricerca che indicizza anche il contenuto dei file: testo dai PDF e dai documenti Office, e OCR dalle immagini. Filtri per tipo, data e dimensione (o type:pdf, after:2026-01, size:&gt;10M), risultati in grassetto, Spazio per l'anteprima rapida. Con l'alimentatore collegato si aggiorna entro circa 30 secondi quando un file cambia; l'indice è privato, e puoi escludere delle cartelle.</div></div>
-      <div class="row"><div class="k" data-en="Opens everything">Apre tutto</div><div class="v" data-en="140+ file types: PDF, images (JPG, PNG, WEBP, HEIC, SVG…), audio &amp; video (MP4, MOV, AVI, MP3…), archives (ZIP, RAR, 7z, TAR…), text and documents.">Oltre 140 tipi di file: PDF, immagini (JPG, PNG, WEBP, HEIC, SVG…), audio e video (MP4, MOV, AVI, MP3…), archivi (ZIP, RAR, 7z, TAR…), testo e documenti.</div></div>
-      <div class="row"><div class="k" data-en="Yours to arrange">Come vuoi tu</div><div class="v" data-en="Change the icon of any desktop shortcut with your own image: right-click it and choose Change Icon. The picture is copied into the system, so it stays even if you move the original. The text editor can have a white or a black page, independent of the desktop.">Cambia l'icona di un collegamento sulla scrivania con un'immagine tua: fai click con il tasto destro e scegli Cambia icona. L'immagine viene copiata nel sistema, quindi resta anche se sposti l'originale. L'editor di testo può avere la pagina bianca o nera, indipendente dalla scrivania.</div></div>
-      <div class="row"><div class="k" data-en="Instant menus">Menu all'istante</div><div class="v" data-en="The menus of the bar, from the ZETA RAYS logo to search, network, sound and power, stay ready in memory: one click and they are open, with fresh data. Another click, or Esc, closes them.">I menu della barra, dal logo di ZETA RAYS alla ricerca, rete, suono e spegnimento, restano pronti in memoria: un click e sono aperti, con i dati aggiornati. Un altro click, o Esc, li chiude.</div></div>
-      <div class="row"><div class="k" data-en="Never stuck">Mai bloccati</div><div class="v" data-en="Ctrl + Alt + Esc turns the pointer into a crosshair: click the window that stopped responding and it closes, together with every process it started, first politely and then by force. Ctrl + Shift + Esc closes the active window at once. And when memory is about to run out, the heaviest program is closed before the computer freezes, with a notification that tells you which.">Ctrl + Alt + Esc trasforma il puntatore in un mirino: fai click sulla finestra che non risponde e si chiude, insieme a tutti i processi che ha avviato, prima con garbo e poi per forza. Ctrl + Maiusc + Esc chiude subito la finestra attiva. E quando la memoria sta per finire, il programma più pesante si chiude prima che il computer si blocchi, con una notifica che dice quale.</div></div>
-      <div class="row"><div class="k" data-en="Ctrl + Alt + Delete">Ctrl + Alt + Canc</div><div class="v" data-en="One panel for emergencies: task manager, close a frozen program, terminal, restore the desktop, lock, log out, restart, shut down. It works even when an app has stopped responding.">Un pannello per le emergenze: gestione attività, chiudi un programma bloccato, terminale, ripristina il desktop, blocca, esci, riavvia, spegni. Funziona anche quando un'app non risponde più.</div></div>
-      <div class="row"><div class="k" data-en="Switch apps">Passa da un'app all'altra</div><div class="v" data-en="Ctrl + Tab shows the open apps, most recently used first: keep Ctrl down, press Tab, release to switch. Esc cancels, Ctrl + Q quits the chosen app.">Ctrl + Tab mostra le app aperte, dalla più usata di recente: tieni Ctrl, premi Tab, lascia per passare. Esc annulla, Ctrl + Q chiude l'app scelta.</div></div>
-      <div class="row"><div class="k" data-en="ZETA Share">ZETA Share</div><div class="v" data-en="Send files instantly to nearby devices: phones and computers, Android, iPhone, Windows, Mac and Linux. Right-click, Share. The files travel on your local network, never through the internet.">Invia file all'istante ai dispositivi vicini: telefoni e computer, Android, iPhone, Windows, Mac e Linux. Fai click con il tasto destro e scegli Condividi. I file viaggiano nella tua rete, mai su internet.</div></div>
-      <div class="row"><div class="k" data-en="Minimized, in sight">Ridotte, ma in vista</div><div class="v" data-en="A minimized window shrinks into a live preview next to the dock, with the icon of its app, and grows back with one click. Right-click for Restore and Close.">Una finestra ridotta a icona si rimpicciolisce in un'anteprima vera accanto al dock, con l'icona della sua app, e torna con un click. Con il tasto destro: Ripristina e Chiudi.</div></div>
-      <div class="row"><div class="k" data-en="Folder colors">Colori delle cartelle</div><div class="v" data-en="Right-click a folder and choose Folder Color: red, white, green, blue or purple, like on a Mac. On the desktop the whole folder takes the color, in the file manager a colored dot marks it; Default brings the standard folder back. The color stays after a restart and nothing inside the folder changes.">Fai click con il tasto destro su una cartella e scegli Colore della cartella: rosso, bianco, verde, blu o viola, come su un Mac. Sulla scrivania la cartella prende tutta il colore, nel gestore file la segna un pallino colorato; Predefinito la riporta normale. Il colore resta dopo il riavvio e dentro la cartella non cambia nulla.</div></div>
-      <div class="row"><div class="k" data-en="Displays">Schermi</div><div class="v" data-en="Settings, Displays: resolution, refresh rate, orientation and its own scale for every display, a map to arrange two or more by dragging, mirror or a single display, and the main display. A new setup is checked and asks to be kept; without an answer the previous one comes back after 15 seconds. Windows never end up out of reach: their title bar always stays on screen.">Impostazioni › Schermi: risoluzione, frequenza, orientamento e una scala propria per ogni schermo, una mappa per disporne due o più trascinandoli, duplicati o uno solo, e lo schermo principale. Una nuova configurazione viene verificata e chiede conferma; senza risposta torna quella di prima dopo 15 secondi. Le finestre non restano mai irraggiungibili: la barra del titolo resta sempre sullo schermo.</div></div>
-      <div class="row"><div class="k" data-en="Your dock">Il tuo dock</div><div class="v" data-en="A click on an app that is already open brings it to the front, restoring it if minimized, instead of opening another one; a dot marks every open app. Right-click any icon for Open, Close, Move Left, Move Right, Remove from Dock, Options and the settings of the app. In Settings you drag the apps into the order you like and choose the space between icons; everything stays after a restart.">Un click su un'app già aperta la porta davanti, e la ripristina se era ridotta a icona, invece di aprirne un'altra; un puntino segna ogni app aperta. Fai click con il tasto destro su qualunque icona: Apri, Chiudi, Sposta a sinistra, Sposta a destra, Rimuovi dal Dock, Opzioni e le impostazioni dell'app. Nelle Impostazioni trascini le app nell'ordine che vuoi e scegli lo spazio tra le icone; tutto resta dopo il riavvio.</div></div>
-      <div class="row"><div class="k" data-en="ZETA RAYS menu">Il menu di ZETA RAYS</div><div class="v" data-en="Favorites, your own order by drag and drop, new categories (Development, Games, Education &amp; Science, Other) and a grid that fits the screen.">Preferiti, il tuo ordine trascinando le app, nuove categorie (Sviluppo, Giochi, Istruzione e scienza, Altro) e una griglia che si adatta allo schermo.</div></div>
-      <div class="row"><div class="k" data-en="From the browser to the desktop">Dal browser alla scrivania</div><div class="v" data-en="Drop an image or a file from Firefox or Chromium onto the desktop and it becomes a real file, with its own name, right where you left it; a link becomes a shortcut to the page. An interrupted download leaves nothing broken behind, and nothing is ever overwritten.">Trascini un'immagine o un file da Firefox o Chromium sulla scrivania e diventa un file vero, con il suo nome, proprio dove l'hai lasciato; un link diventa un collegamento alla pagina. Un download interrotto non lascia file rotti, e niente viene mai sovrascritto.</div></div>
-      <div class="row"><div class="k" data-en="Your apps, by default">Le tue app, di serie</div><div class="v" data-en="Choose the browser, mail, file manager, terminal, editor, media player, image and PDF viewer. Every program follows the choice, and so do the keyboard shortcuts.">Scegli browser, posta, gestore file, terminale, editor, lettore video, visualizzatore di immagini e PDF. Tutti i programmi seguono la scelta, e anche le scorciatoie da tastiera.</div></div>
-      <div class="row"><div class="k" data-en="Wi-Fi without surprises">Wi-Fi senza sorprese</div><div class="v" data-en="WPA2, WPA3 and mixed networks, on 2.4 and 5 GHz, hidden ones too. &ldquo;Wrong password&rdquo; appears only when the router really refused it: a slow or distant router is told apart, and the right password is never thrown away. You can retype a wrong one right away, and change the password of a saved network or forget it.">Reti WPA2, WPA3 e miste, a 2,4 e 5 GHz, anche nascoste. «Password sbagliata» compare solo quando il router l'ha rifiutata davvero: un router lento o lontano viene distinto, e la password giusta non viene mai buttata via. Una password sbagliata si può riscrivere subito; delle reti salvate puoi cambiare la password o dimenticarle.</div></div>
-      <div class="row"><div class="k" data-en="Remote access">Accesso remoto</div><div class="v" data-en="SSH client and server, scp, sftp, sshfs and netcat are included. On an installed system the SSH server is on for your local network; from the internet only if you open it, and then a password login needs at least 8 characters, or a key (your router must also forward port 22). In the live session and in the OVA it stays off until you turn it on. One switch in Settings turns it on or off, a second one opens it to the internet too; from a terminal: sudo zeta-ssh on and off. Root cannot log in, repeated attempts from the same address are dropped, and every computer gets its own server keys. Your choice is kept after a restart. One active firewall, nftables; ufw is there too, off, with the rules for SSH and sharing already in place if you turn it on.">Client e server SSH, scp, sftp, sshfs e netcat sono inclusi. Sul sistema installato il server SSH è acceso per la rete locale; da internet solo se lo apri, e allora per entrare con la password servono almeno 8 caratteri, oppure una chiave (il router deve anche inoltrare la porta 22). Nella sessione dal vivo e nella OVA resta spento finché non lo accendi. Un interruttore nelle Impostazioni lo accende o lo spegne, un secondo lo apre anche a internet; da terminale: sudo zeta-ssh on e off. Root non può entrare, i tentativi ripetuti dallo stesso indirizzo vengono scartati e ogni computer ha le sue chiavi. La scelta resta dopo il riavvio. Un solo firewall attivo, nftables; c'è anche ufw, spento, con le regole per SSH e condivisione già pronte se lo accendi.</div></div>
-      <div class="row"><div class="k" data-en="Mail">Posta</div><div class="v" data-en="Mozilla Thunderbird, one click from the dock, in your language. A dot tells you it is open.">Mozilla Thunderbird, a un click dal dock, in italiano. Un puntino ti dice che è aperta.</div></div>
-      <div class="row"><div class="k" data-en="A real terminal">Un terminale vero</div><div class="v" data-en="Tabs, splits, bash, zsh and fish. Sessions that survive closing the window, a searchable history of every command with folder and result, and no password ever saved in it.">Schede, divisioni, bash, zsh e fish. Sessioni che sopravvivono alla chiusura della finestra, la cronologia di ogni comando con cartella ed esito, cercabile, e nessuna password mai salvata.</div></div>
-      <div class="row"><div class="k" data-en="A desktop that stays up">Un desktop che non cade</div><div class="v" data-en="Force-closing a program while one of its menus was open could bring down the whole desktop, a known bug of Hyprland 0.55. ZETA RAYS ships Hyprland with the official fix, and if the desktop ever crashes anyway it comes back by itself in a few seconds, with your settings.">Chiudere di colpo un programma che aveva un menu aperto poteva far cadere tutto il desktop, un difetto noto di Hyprland 0.55. ZETA RAYS usa Hyprland con la correzione ufficiale, e se il desktop dovesse cadere comunque si rialza da solo in pochi secondi, con le tue impostazioni.</div></div>
-      <div class="row"><div class="k" data-en="Text out of pictures">Il testo dalle foto</div><div class="v" data-en="Super + Shift + T and drag over any part of the screen, a web page, a photo, a paused video: the text inside goes straight to the clipboard. Right-click an image or a PDF to do the same with a file: picture and text side by side, export as a searchable PDF, a Document photo mode that straightens and cleans phone pictures, more languages with Add Language, and a Recognize Text button in Quick Look. All on your computer.">Super + Maiusc + T e trascini su una zona qualsiasi dello schermo, una pagina web, una foto, un video in pausa: il testo che contiene finisce subito negli appunti. Fai click con il tasto destro su un'immagine o un PDF per fare lo stesso con un file: immagine e testo affiancati, esportazione in PDF ricercabile, la modalità Foto di documento che raddrizza e pulisce le foto fatte con il telefono, altre lingue con Aggiungi lingua, e il pulsante Riconosci il testo nell'anteprima rapida. Tutto sul tuo computer.</div></div>
-      <div class="row"><div class="k" data-en="Next to other systems">Accanto ad altri sistemi</div><div class="v" data-en="Installed alongside another Linux distribution or Windows, the boot menu finds them and lists them, with five seconds to choose. It uses its own EFI folder, so it never overwrites another system's boot files, and Secure Boot keeps working after installation. If a machine ever stops booting, the USB stick carries a repair tool that puts the boot menu back without touching partitions or data. And the installer checks its own work: if the boot loader did not make it to the disk, it stops and says why, instead of reporting success. The boot loader is installed from the USB stick itself, so the installation works with or without a network, also when started from the live session.">Installato accanto a un'altra distribuzione Linux o a Windows, il menu di avvio li trova e li elenca, con cinque secondi per scegliere. Usa una cartella EFI propria, quindi non sovrascrive l'avvio degli altri sistemi, e l'avvio sicuro continua a funzionare anche dopo l'installazione. Se un computer smette di avviarsi, la chiavetta porta con sé uno strumento che rimette a posto il menu senza toccare partizioni né dati. E l'installer controlla il proprio lavoro: se il programma di avvio non è arrivato sul disco, si ferma e spiega perché, invece di dire che è andato tutto bene. Il programma di avvio si installa dalla chiavetta stessa, quindi l'installazione va a buon fine con o senza rete, anche partendo dalla sessione dal vivo.</div></div>
-      <div class="row"><div class="k" data-en="Ready to work">Pronto all'uso</div><div class="v" data-en="Printing (CUPS) with automatic detection of network and USB printers. Removable drives and network shares mounted automatically.">Stampa (CUPS) con rilevamento automatico di stampanti di rete e USB. Chiavette e cartelle di rete montate automaticamente.</div></div>
+  <!-- THE SYSTEM -->
+  <section class="wrap" id="system">
+    <p class="eyebrow" data-en="The system">Il sistema</p>
+    <h2 data-en="And underneath, solid ground.">E sotto, fondamenta solide.</h2>
+    <p class="lead" data-en="Debian GNU/Linux, a black and coherent desktop, only the essentials. Free software, no telemetry.">
+      Debian GNU/Linux, una scrivania nera e coerente, solo l'essenziale. Software libero, nessuna telemetria.
+    </p>
+    <div class="rows">
+      <div class="row"><div class="k" data-en="Security">Sicurezza</div><div class="v" data-en="Firewall on by default, ZETA WATCH warns you of failed logins and new open ports, a Monitor shows network and processes in real time. Nmap, tcpdump, Lynis, ClamAV and more are ready, Wireshark is one click away.">Firewall acceso di serie, ZETA WATCH ti avvisa di accessi falliti e nuove porte aperte, un Monitor mostra rete e processi in tempo reale. Nmap, tcpdump, Lynis, ClamAV e altri sono pronti, Wireshark è a un click.</div></div>
+      <div class="row"><div class="k" data-en="Never stuck">Mai bloccati</div><div class="v" data-en="Ctrl + Alt + Esc closes a window that stopped responding, and when memory runs low the heaviest program closes before everything freezes.">Ctrl + Alt + Esc chiude la finestra che non risponde, e se la memoria sta per finire, il programma più pesante si chiude prima che tutto si blocchi.</div></div>
+      <div class="row"><div class="k" data-en="Restore points">Punti di ripristino</div><div class="v" data-en="A copy of the system before every update: if something goes wrong you go back, and your folders are never touched.">Una copia del sistema prima di ogni aggiornamento: se qualcosa va storto, torni indietro, e le tue cartelle non vengono mai toccate.</div></div>
+      <div class="row"><div class="k" data-en="Windows programs">Programmi Windows</div><div class="v" data-en="Double-click a .exe file: Wine is installed when you ask and the program runs in its own space.">Doppio click su un file .exe: Wine si installa se lo chiedi e il programma parte nel suo spazio.</div></div>
+      <div class="row"><div class="k" data-en="Phone and family">Telefono e famiglia</div><div class="v" data-en="Files, notifications and battery of your phone on your home network; screen time and parental controls for children's accounts.">File, notifiche e batteria del telefono sulla rete di casa; tempo di utilizzo e controllo genitori per gli account dei figli.</div></div>
+      <div class="row"><div class="k" data-en="Next to other systems">Accanto ad altri sistemi</div><div class="v" data-en="It installs alongside Windows or another Linux, and Secure Boot keeps working.">Si installa accanto a Windows o a un altro Linux, e l'avvio sicuro continua a funzionare.</div></div>
     </div>
-    <button class="more-rows" id="desktop-more" type="button" hidden aria-controls="desktop-rows" aria-expanded="false" data-en="Show all 40 features">Mostra tutte le 40 funzioni</button>
     <h3 class="wallpapers-title" data-en="Wallpapers">Sfondi</h3>
-    <p class="wallpapers-note" data-en="Included in the system, one click away in Settings, Appearance. Or just ask ZETA: set the wallpaper to red waves.">Inclusi nel sistema, a un click in Impostazioni › Aspetto. Oppure chiedilo a ZETA: metti lo sfondo onde rosse.</p>
-    <div class="wallpapers">
-      <figure class="wallpaper featured"><a href="wallpapers/zeta-pyramid-black.jpg" download><img src="wallpapers/thumbnails/zeta-pyramid-black.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Piramide nera (4.5)" data-en-alt="ZETA RAYS wallpaper: Black pyramid (4.5)"><figcaption><b data-en="Black pyramid (4.5)">Piramide nera (4.5)</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper featured"><a href="wallpapers/zeta-pyramid-blue.jpg" download><img src="wallpapers/thumbnails/zeta-pyramid-blue.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Piramide blu (4.0)" data-en-alt="ZETA RAYS wallpaper: Blue pyramid (4.0)"><figcaption><b data-en="Blue pyramid (4.0)">Piramide blu (4.0)</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-pyramid-purple.jpg" download><img src="wallpapers/thumbnails/zeta-pyramid-purple.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Piramide viola" data-en-alt="ZETA RAYS wallpaper: Purple pyramid"><figcaption><b data-en="Purple pyramid">Piramide viola</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-pyramid-white.jpg" download><img src="wallpapers/thumbnails/zeta-pyramid-white.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Piramide bianca" data-en-alt="ZETA RAYS wallpaper: White pyramid"><figcaption><b data-en="White pyramid">Piramide bianca</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-pyramid-green.jpg" download><img src="wallpapers/thumbnails/zeta-pyramid-green.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Piramide verde" data-en-alt="ZETA RAYS wallpaper: Green pyramid"><figcaption><b data-en="Green pyramid">Piramide verde</b><span data-en="Download">Scarica</span></figcaption></a></figure>
+    <p class="wallpapers-note" data-en="Six pyramids, the black one is the default. Change it in Settings › Appearance, or ask ZETA: &ldquo;set the red pyramid wallpaper&rdquo;.">Sei piramidi, la nera è quella di serie. La cambi in Impostazioni › Aspetto, oppure lo chiedi a ZETA: «metti lo sfondo piramide rossa».</p>
+    <div class="wallpapers pyramids">
+      <figure class="wallpaper"><a href="wallpapers/zeta-pyramid-black.jpg" download><img src="wallpapers/thumbnails/zeta-pyramid-black.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Piramide nera, di serie" data-en-alt="ZETA RAYS wallpaper: Black pyramid, default"><figcaption><b data-en="Black pyramid">Piramide nera</b><span data-en="Download">Scarica</span></figcaption></a></figure>
       <figure class="wallpaper"><a href="wallpapers/zeta-pyramid-red.jpg" download><img src="wallpapers/thumbnails/zeta-pyramid-red.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Piramide rossa" data-en-alt="ZETA RAYS wallpaper: Red pyramid"><figcaption><b data-en="Red pyramid">Piramide rossa</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper featured"><a href="wallpapers/zeta-circuit-core.jpg" download><img src="wallpapers/thumbnails/zeta-circuit-core.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Nucleo (3.5)" data-en-alt="ZETA RAYS wallpaper: Circuit core (3.5)"><figcaption><b data-en="Circuit core (3.5)">Nucleo (3.5)</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-fortress.jpg" download><img src="wallpapers/thumbnails/zeta-fortress.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Fortezza" data-en-alt="ZETA RAYS wallpaper: Fortress"><figcaption><b data-en="Fortress">Fortezza</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-watch.jpg" download><img src="wallpapers/thumbnails/zeta-watch.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Sentinella" data-en-alt="ZETA RAYS wallpaper: Watch"><figcaption><b data-en="Watch">Sentinella</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper featured"><a href="wallpapers/zeta-goddess.jpg" download><img src="wallpapers/thumbnails/zeta-goddess.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Dea" data-en-alt="ZETA RAYS wallpaper: Goddess"><figcaption><b data-en="Goddess">Dea</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-blue-waves.jpg" download><img src="wallpapers/thumbnails/zeta-blue-waves.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Onde blu" data-en-alt="ZETA RAYS wallpaper: Blue waves"><figcaption><b data-en="Blue waves">Onde blu</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-green-circuits.jpg" download><img src="wallpapers/thumbnails/zeta-green-circuits.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Circuiti verdi" data-en-alt="ZETA RAYS wallpaper: Green circuits"><figcaption><b data-en="Green circuits">Circuiti verdi</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-red-waves.jpg" download><img src="wallpapers/thumbnails/zeta-red-waves.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Onde rosse" data-en-alt="ZETA RAYS wallpaper: Red waves"><figcaption><b data-en="Red waves">Onde rosse</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-terminal.jpg" download><img src="wallpapers/thumbnails/zeta-terminal.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Terminale" data-en-alt="ZETA RAYS wallpaper: Terminal"><figcaption><b data-en="Terminal">Terminale</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper featured"><a href="wallpapers/zeta-rays.jpg" download><img src="wallpapers/thumbnails/zeta-rays.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Raggi" data-en-alt="ZETA RAYS wallpaper: Rays"><figcaption><b data-en="Rays">Raggi</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-    </div>
-    <div class="wallpapers logos">
-      <figure class="wallpaper"><a href="wallpapers/zeta-blue.jpg" download><img src="wallpapers/thumbnails/zeta-blue.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Logo blu" data-en-alt="ZETA RAYS wallpaper: Blue logo"><figcaption><b data-en="Blue logo">Logo blu</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-green.jpg" download><img src="wallpapers/thumbnails/zeta-green.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Logo verde" data-en-alt="ZETA RAYS wallpaper: Green logo"><figcaption><b data-en="Green logo">Logo verde</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-purple.jpg" download><img src="wallpapers/thumbnails/zeta-purple.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Logo viola" data-en-alt="ZETA RAYS wallpaper: Purple logo"><figcaption><b data-en="Purple logo">Logo viola</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-red.jpg" download><img src="wallpapers/thumbnails/zeta-red.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Logo rosso" data-en-alt="ZETA RAYS wallpaper: Red logo"><figcaption><b data-en="Red logo">Logo rosso</b><span data-en="Download">Scarica</span></figcaption></a></figure>
-      <figure class="wallpaper"><a href="wallpapers/zeta-white.jpg" download><img src="wallpapers/thumbnails/zeta-white.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Logo bianco" data-en-alt="ZETA RAYS wallpaper: White logo"><figcaption><b data-en="White logo">Logo bianco</b><span data-en="Download">Scarica</span></figcaption></a></figure>
+      <figure class="wallpaper"><a href="wallpapers/zeta-pyramid-blue.jpg" download><img src="wallpapers/thumbnails/zeta-pyramid-blue.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Piramide blu" data-en-alt="ZETA RAYS wallpaper: Blue pyramid"><figcaption><b data-en="Blue pyramid">Piramide blu</b><span data-en="Download">Scarica</span></figcaption></a></figure>
+      <figure class="wallpaper"><a href="wallpapers/zeta-pyramid-purple.jpg" download><img src="wallpapers/thumbnails/zeta-pyramid-purple.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Piramide viola" data-en-alt="ZETA RAYS wallpaper: Purple pyramid"><figcaption><b data-en="Purple pyramid">Piramide viola</b><span data-en="Download">Scarica</span></figcaption></a></figure>
+      <figure class="wallpaper"><a href="wallpapers/zeta-pyramid-green.jpg" download><img src="wallpapers/thumbnails/zeta-pyramid-green.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Piramide verde" data-en-alt="ZETA RAYS wallpaper: Green pyramid"><figcaption><b data-en="Green pyramid">Piramide verde</b><span data-en="Download">Scarica</span></figcaption></a></figure>
+      <figure class="wallpaper"><a href="wallpapers/zeta-pyramid-white.jpg" download><img src="wallpapers/thumbnails/zeta-pyramid-white.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Sfondo ZETA RAYS: Piramide bianca" data-en-alt="ZETA RAYS wallpaper: White pyramid"><figcaption><b data-en="White pyramid">Piramide bianca</b><span data-en="Download">Scarica</span></figcaption></a></figure>
     </div>
   </section>
 
   <!-- DOWNLOAD -->
   <section class="wrap" id="download">
-    <p class="eyebrow" data-en="Download · version 4.5">Scarica · versione 4.5</p>
+    <p class="eyebrow" data-en="Download · version 5.0">Scarica · versione 5.0</p>
     <h2 data-en="Choose your machine.">Scegli la tua macchina.</h2>
-    <p class="lead" data-en="ISO to install on a computer, OVA to import into VirtualBox. Each image includes the local AI models. The system runs on 8 GB of RAM; give a virtual machine at least 8 GB so ZETA can load the model (with 16 GB it stays ready).">
-      ISO per installare su un computer, OVA da importare in VirtualBox. Ogni immagine include i modelli AI locali. Il sistema funziona con 8 GB di RAM; dai a una macchina virtuale almeno 8 GB perché ZETA possa caricare il modello (con 16 GB resta pronto).
+    <p class="lead" data-en="ISO to install, OVA to import into VirtualBox or VMware. Each image carries the local AI models. 8 GB of RAM is enough; give a virtual machine at least 8 GB so ZETA can load her model (with 16 GB she stays ready).">
+      ISO da installare, OVA da importare in VirtualBox o VMware. Ogni immagine porta con sé i modelli AI locali. Bastano 8 GB di RAM; a una macchina virtuale danne almeno 8 perché ZETA possa caricare il suo modello (con 16 GB resta pronta).
     </p>
     <!-- The four images live on download.zetarays.org, each in its own
          folder (releases/<version>/<architecture>/<iso|ova>/): the full addresses
@@ -728,51 +790,51 @@
         <h3 data-en="Intel / AMD PC">PC Intel / AMD</h3>
         <p class="desc" data-en="For most desktops and laptops with an x86-64 processor.">Per la maggior parte dei computer fissi e portatili con processore x86-64.</p>
         <div class="dl-links">
-          <a class="iso" href="https://download.zetarays.org/releases/4.5/amd64/iso/zetarays-4.5-amd64.iso" download data-en="ISO · 7.7 GB">ISO · 7,7 GB</a>
-          <a class="ova" href="https://download.zetarays.org/releases/4.5/amd64/ova/zetarays-4.5-amd64.ova" download data-en="OVA · 8.0 GB">OVA · 8,0 GB</a>
+          <a class="iso" href="https://download.zetarays.org/releases/5.0/amd64/iso/zetarays-5.0-amd64.iso" download data-en="ISO · 8.2 GB">ISO · 8,2 GB</a>
+          <a class="ova" href="https://download.zetarays.org/releases/5.0/amd64/ova/zetarays-5.0-amd64.ova" download data-en="OVA · 8.5 GB">OVA · 8,5 GB</a>
         </div>
       </div>
       <div class="dl">
         <span class="arch">arm64</span>
-        <h3 data-en="Apple Silicon / ARM">Mac Apple Silicon / ARM</h3>
+        <h3 data-en="Apple Silicon Mac / ARM">Mac Apple Silicon / ARM</h3>
         <p class="desc" data-en="For Apple Silicon Macs and ARM64 machines (VirtualBox 7.2+).">Per Mac con chip Apple e macchine ARM64 (VirtualBox 7.2+).</p>
         <div class="dl-links">
-          <a class="iso" href="https://download.zetarays.org/releases/4.5/arm64/iso/zetarays-4.5-arm64.iso" download data-en="ISO · 7.8 GB">ISO · 7,8 GB</a>
-          <a class="ova" href="https://download.zetarays.org/releases/4.5/arm64/ova/zetarays-4.5-arm64.ova" download data-en="OVA · 8.1 GB">OVA · 8,1 GB</a>
+          <a class="iso" href="https://download.zetarays.org/releases/5.0/arm64/iso/zetarays-5.0-arm64.iso" download data-en="ISO · 8.3 GB">ISO · 8,3 GB</a>
+          <a class="ova" href="https://download.zetarays.org/releases/5.0/arm64/ova/zetarays-5.0-arm64.ova" download data-en="OVA · 8.6 GB">OVA · 8,6 GB</a>
         </div>
       </div>
     </div>
-    <!-- In-place upgrade from 4.0: one file per architecture, next to the
+    <!-- In-place upgrade from 4.5: one file per architecture, next to the
          images (releases/<version>/<architecture>/upgrade/). Sizes and
          checksums are filled in at release by tools/sync-site.sh. -->
     <div class="dl upgrade" id="upgrade">
-      <span class="arch" data-en="Upgrade from 4.0">Aggiornamento dalla 4.0</span>
-      <h3 data-en="Already on 4.0? Upgrade without reinstalling.">Hai già la 4.0? Aggiorna senza reinstallare.</h3>
-      <p class="desc" data-en="One file per architecture. It checks the system first, saves every file it replaces together with a way back, then installs the new packages and the new version: your files, apps and settings stay. It never writes in the users' folders, and the data folders listed in /etc/zeta/protected-paths are checked before and after. With a NAS or a media server it is safer: it stops before changing anything if a data disk is connected but not mounted, records and checks every data disk on its own, never touches network shares, Jellyfin, Plex or Emby, and tells you at the end if the server stopped.">Un file per architettura. Prima controlla il sistema, salva ogni file che sostituisce insieme a un modo per tornare indietro, poi installa i nuovi pacchetti e la nuova versione: file, app e impostazioni restano. Non scrive mai nelle cartelle degli utenti, e le cartelle di dati elencate in /etc/zeta/protected-paths vengono controllate prima e dopo. Con un NAS o un media server è più sicuro: si ferma prima di cambiare qualsiasi cosa se un disco di dati è collegato ma non montato, registra e controlla ogni disco di dati per conto suo, non tocca mai le cartelle condivise in rete, Jellyfin, Plex o Emby, e alla fine ti dice se il server si è fermato.</p>
+      <span class="arch" data-en="Upgrade from 4.5">Aggiornamento dalla 4.5</span>
+      <h3 data-en="Already on 4.5? Upgrade without losing anything.">Hai la 4.5? Aggiorna senza perdere niente.</h3>
+      <p class="desc" data-en="One file per architecture: it checks the system and saves every file it replaces, then upgrades. Your files, apps and settings stay, NAS, SSH and firewall settings included, and you can always go back to 4.5.">Un solo file per architettura: prima controlla il sistema e salva ogni file che sostituisce, poi aggiorna. File, app e impostazioni restano, comprese quelle di NAS, SSH e firewall, e puoi sempre tornare alla 4.5.</p>
       <div class="dl-links">
-        <a class="run" href="https://download.zetarays.org/releases/4.5/amd64/upgrade/zetarays-4.5-upgrade-amd64.run" download data-en="amd64 · 83 MB">amd64 · 83 MB</a>
-        <a class="run" href="https://download.zetarays.org/releases/4.5/arm64/upgrade/zetarays-4.5-upgrade-arm64.run" download data-en="arm64 · 74 MB">arm64 · 74 MB</a>
+        <a class="run" href="https://download.zetarays.org/releases/5.0/amd64/upgrade/zetarays-5.0-upgrade-amd64.run" download data-en="amd64 · 174 MB">amd64 · 174 MB</a>
+        <a class="run" href="https://download.zetarays.org/releases/5.0/arm64/upgrade/zetarays-5.0-upgrade-arm64.run" download data-en="arm64 · 165 MB">arm64 · 165 MB</a>
       </div>
       <ol class="steps">
         <li data-en="Download the file for your computer: amd64 for Intel and AMD PCs, arm64 for Apple Silicon and ARM.">Scarica il file per il tuo computer: amd64 per i PC Intel e AMD, arm64 per Apple Silicon e ARM.</li>
-        <li data-en="Open a terminal in the folder of the file and see what would change, without changing anything: <code>sudo bash zetarays-4.5-upgrade-amd64.run --dry-run</code>">Apri un terminale nella cartella del file e guarda che cosa cambierebbe, senza cambiare nulla: <code>sudo bash zetarays-4.5-upgrade-amd64.run --dry-run</code></li>
-        <li data-en="Upgrade, then restart when it asks: <code>sudo bash zetarays-4.5-upgrade-amd64.run</code>">Aggiorna, poi riavvia quando te lo chiede: <code>sudo bash zetarays-4.5-upgrade-amd64.run</code></li>
+        <li data-en="Open a terminal in the folder of the file and see what would change, without changing anything: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.0-upgrade-amd64.run</span> <span class=nw>--dry-run</span></code>">Apri un terminale nella cartella del file e guarda che cosa cambierebbe, senza cambiare nulla: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.0-upgrade-amd64.run</span> <span class=nw>--dry-run</span></code></li>
+        <li data-en="Upgrade, then restart when it asks: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.0-upgrade-amd64.run</span></code>">Aggiorna, poi riavvia quando te lo chiede: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.0-upgrade-amd64.run</span></code></li>
       </ol>
-      <p class="more" data-en="On arm64 the file name ends in arm64.run. Without a terminal: in Files, right-click the file, Properties, Permissions, allow running it as a program, then double-click it and choose Run. A backup of every replaced file and a rollback.sh stay in /var/backups.">Su arm64 il nome del file finisce con arm64.run. Senza terminale: in File fai click con il tasto destro sul file, Proprietà, Permessi, permetti di eseguirlo come programma, poi fai doppio click e scegli Esegui. Una copia di ogni file sostituito e un rollback.sh restano in /var/backups.</p>
+      <p class="more" data-en="On arm64 the file name ends in arm64.run. Without a terminal: in Files, right-click the file, Properties, Permissions, allow running it as a program, then double-click it. To go back, a rollback.sh stays in /var/backups.">Su arm64 il nome del file finisce con arm64.run. Senza terminale: in File fai click con il tasto destro sul file, Proprietà, Permessi, permetti di eseguirlo come programma, poi fai doppio click. Per tornare indietro, un rollback.sh resta in /var/backups.</p>
     </div>
     <details class="verify">
       <summary data-en="Verify your download (SHA-256)">Verifica il file scaricato (SHA-256)</summary>
       <div class="verify-body">
-        <p data-en="After downloading, check that the file arrived intact. The code below must match exactly. On Windows: <code>Get-FileHash .\\file.iso -Algorithm SHA256</code> · on macOS: <code>shasum -a 256 file.iso</code> · on Linux: <code>sha256sum file.iso</code>. If it doesn't match, the file is incomplete: download it again and don't install it.">
-          Dopo il download controlla che il file sia arrivato intero. Il codice qui sotto deve corrispondere esattamente. Su Windows: <code>Get-FileHash .\file.iso -Algorithm SHA256</code> · su macOS: <code>shasum -a 256 file.iso</code> · su Linux: <code>sha256sum file.iso</code>. Se non corrisponde il file è incompleto: scaricalo di nuovo e non installarlo.
+        <p data-en="After downloading, check that the file arrived intact. The code below must match exactly. On Windows: <code>Get-FileHash .\file.iso -Algorithm SHA256</code> · on macOS: <code>shasum -a 256 file.iso</code> · on Linux: <code>sha256sum file.iso</code>. If it doesn't match, the file is incomplete: download it again and don't install it.">
+          Dopo il download controlla che il file sia arrivato intero. Il codice qui sotto deve corrispondere esattamente. Su Windows: <code>Get-FileHash .\file.iso -Algorithm SHA256</code> · su macOS: <code>shasum -a 256 file.iso</code> · su Linux: <code>sha256sum file.iso</code>. Se non corrisponde, il file è incompleto: scaricalo di nuovo e non installarlo.
         </p>
         <table>
-          <tr><td class="f">amd64.iso</td><td class="h">4d46864de797e84ae7cbdb991c6a5013fd93b7daa7aa7adf869d4eca90a4e14c</td></tr>
-          <tr><td class="f">amd64.ova</td><td class="h">78f1c96dcd4ff82249fb84dd0392327d1c654b53e5c14c2962d5996a393f0f1d</td></tr>
-          <tr><td class="f">arm64.iso</td><td class="h">ff52e7c4d4d1d10af734fd9486889b149be720629cd219fee1fe6383ffa2e2f8</td></tr>
-          <tr><td class="f">arm64.ova</td><td class="h">61f80c27f2746c62618917c3b72fbf68122b055499dc7b4746845249f0b2f9ff</td></tr>
-          <tr><td class="f">upgrade-amd64.run</td><td class="h">84fd2505706a748c439775cadc4a179288678ade459c91170b132e1baf9b8b10</td></tr>
-          <tr><td class="f">upgrade-arm64.run</td><td class="h">00d7f3e9b0ee55373eea94ede3257ba4f21891946d590d791f282bc1bea3da92</td></tr>
+          <tr><td class="f">amd64.iso</td><td class="h">fe0022fafd28f3735068e5df32faffcbd7ef65bf491e291852217eb12bd9fd8a</td></tr>
+          <tr><td class="f">amd64.ova</td><td class="h">7533ab1269eb1be5c884a9a73f616fa3e7543599dc20c787ed8b34abc4939a1d</td></tr>
+          <tr><td class="f">arm64.iso</td><td class="h">4625863fea8f1b6032945d22bb57b75c09022e871e51a6e3813d8b0cc8442718</td></tr>
+          <tr><td class="f">arm64.ova</td><td class="h">99d30369151ac32b4ec55bd86f1340b1130e842bec138f5df5b6c40aaac19f26</td></tr>
+          <tr><td class="f">upgrade-amd64.run</td><td class="h">32c62f750b62ed96b747d1cebd1e6a46b41b80883405ad0fe9a83e9314d32874</td></tr>
+          <tr><td class="f">upgrade-arm64.run</td><td class="h">41128f578d0bf4edc77b8b73c7458e98a65c0714395275276e623161b20a51d8</td></tr>
         </table>
         <p style="margin:14px 0 0" data-en="The same codes are in <a class=&quot;sums&quot; href=&quot;SHA256SUMS&quot;>SHA256SUMS</a>, ready for <code>sha256sum -c SHA256SUMS</code>.">
           Gli stessi codici sono nel file <a class="sums" href="SHA256SUMS">SHA256SUMS</a>, pronto per <code>sha256sum -c SHA256SUMS</code>.
@@ -783,27 +845,27 @@
     <p class="creds" data-en="Full instructions (installing, dual boot, Wi-Fi, troubleshooting, known limits): <a class=&quot;doc&quot; href=&quot;README.txt&quot;>README.txt</a>">Istruzioni complete (installazione, doppio avvio, Wi-Fi, soluzione dei problemi, limiti noti): <a class="doc" href="README.txt">README.txt</a></p>
     <p class="creds gh-row"><a class="gh-link" href="https://github.com/Zetarays/zetarays-os" target="_blank" rel="noopener noreferrer"><svg class="gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-en="Source code and bug reports on GitHub">Codice sorgente e segnalazioni su GitHub</span></a></p>
     <div class="support" id="support">
-      <h3>Support ZETA RAYS</h3>
-      <p data-en="Help keep ZETA RAYS independent, private, and open source.">Aiuta ZETA RAYS a restare indipendente, privato e open source.</p>
+      <h3 data-en="Support ZETA RAYS">Sostieni ZETA RAYS</h3>
+      <p data-en="Help keep ZETA RAYS independent, private and open source.">Aiuta ZETA RAYS a restare indipendente, privato e open source.</p>
       <a href="https://www.paypal.com/pool/9sSHdLylmE?sr=wccr" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.1 22.9H6.3c-.4 0-.7-.35-.63-.75L8.6 5c.06-.36.37-.62.73-.62h6.2c3.1 0 5.3 1.6 4.9 4.9-.5 3.9-3.1 5.6-6.5 5.6h-2.3c-.37 0-.68.26-.74.62l-.9 6.06c-.06.44-.4.74-.86.74z"/></svg>
-        <span>Support the Project</span>
+        <span data-en="Support the project">Sostieni il progetto</span>
       </a>
     </div>
   </section>
 
   <!-- LEGAL -->
   <section class="wrap legal" id="legal">
-    <p class="eyebrow" data-en="Licenses &amp; software">Licenze &amp; software</p>
+    <p class="eyebrow" data-en="Licenses &amp; software">Licenze e software</p>
     <h2 data-en="Free software, honestly.">Software libero, sul serio.</h2>
     <p data-en="Everything written for ZETA RAYS (the ZETA assistant and ZETA Core, the Monitor, the Settings, the desktop, the bar, the search, the themes) is released under the GNU GPL version 3 or later. You may use, study, modify and redistribute it; the code ships in the system, in the clear, and is on GitHub: <a href=&quot;https://github.com/Zetarays/zetarays-os&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>github.com/Zetarays/zetarays-os</a>. The rest is third-party free software, each under its own license.">
-      Tutto ciò che è scritto per ZETA RAYS (l'assistente ZETA e ZETA Core, il Monitor, le Impostazioni, la scrivania, la barra, la ricerca, i temi) è distribuito con la GNU GPL versione 3 o successive. Puoi usarlo, studiarlo, modificarlo e ridistribuirlo; il codice è incluso nel sistema, in chiaro, ed è su GitHub: <a href="https://github.com/Zetarays/zetarays-os" target="_blank" rel="noopener noreferrer">github.com/Zetarays/zetarays-os</a>. Il resto è software libero di terze parti, ciascuno con la propria licenza.
+      Tutto ciò che è scritto per ZETA RAYS (l'assistente ZETA e ZETA Core, il Monitor, le Impostazioni, la scrivania, la barra, la ricerca, i temi) è distribuito con la GNU GPL versione 3 o successiva. Puoi usarlo, studiarlo, modificarlo e ridistribuirlo; il codice è incluso nel sistema, in chiaro, ed è su GitHub: <a href="https://github.com/Zetarays/zetarays-os" target="_blank" rel="noopener noreferrer">github.com/Zetarays/zetarays-os</a>. Il resto è software libero di terze parti, ciascuno con la propria licenza.
     </p>
     <div class="rows">
       <div class="row"><div class="k" data-en="Foundations">Fondamenta</div><div class="v" data-en="Linux kernel (Linus Torvalds and the kernel community), Debian GNU/Linux (SPI, Inc.), the GNU tools (FSF), systemd.">Kernel Linux (Linus Torvalds e la comunità del kernel), Debian GNU/Linux (SPI, Inc.), gli strumenti GNU (FSF), systemd.</div></div>
       <div class="row"><div class="k" data-en="Desktop &amp; apps">Desktop e app</div><div class="v" data-en="Hyprland (compositor), Mozilla Firefox, Thunar (XFCE), GNOME apps (Text Editor, Calculator, Evince, Eye of GNOME, File Roller), mpv, SDDM (Qt/KDE), Calamares, Synaptic, Waybar.">Hyprland (compositore), Mozilla Firefox, Thunar (XFCE), applicazioni GNOME (Editor, Calcolatrice, Evince, Eye of GNOME, File Roller), mpv, SDDM (Qt/KDE), Calamares, Synaptic, Waybar.</div></div>
-      <div class="row"><div class="k" data-en="Intelligence">Intelligenza</div><div class="v" data-en="Ollama (MIT), Colibri (Apache-2.0), Qwen3 4B Instruct (Qwen team, Alibaba Cloud, Apache-2.0), Granite 4.2 3B (IBM, Apache-2.0), Kokoro-82M (Apache-2.0), Piper, Vosk, eSpeak NG, Tesseract OCR.">Ollama (MIT), Colibri (Apache-2.0), Qwen3 4B Instruct (Qwen team, Alibaba Cloud, Apache-2.0), Granite 4.2 3B (IBM, Apache-2.0), Kokoro-82M (Apache-2.0), Piper, Vosk, eSpeak NG, Tesseract OCR.</div></div>
-      <div class="row"><div class="k" data-en="Fonts">Caratteri</div><div class="v" data-en="Roboto (Google, Apache-2.0), JetBrains Mono (JetBrains, OFL-1.1).">Roboto (Google, Apache-2.0), JetBrains Mono (JetBrains, OFL-1.1).</div></div>
+      <div class="row"><div class="k" data-en="Intelligence">Intelligenza</div><div class="v" data-en="Ollama (MIT), Colibri (<span class=nw>Apache-2.0</span>), Qwen3 4B Instruct (Qwen team, Alibaba Cloud, <span class=nw>Apache-2.0</span>), Granite 4.2 3B (IBM, <span class=nw>Apache-2.0</span>), Kokoro-82M (<span class=nw>Apache-2.0</span>), Kitten TTS 2 Mini (KittenML, <span class=nw>Apache-2.0</span>), Piper, Vosk, eSpeak NG, Tesseract OCR. Weather data: Open-Meteo.com (<span class=nw>CC BY 4.0</span>).">Ollama (MIT), Colibri (<span class=nw>Apache-2.0</span>), Qwen3 4B Instruct (Qwen team, Alibaba Cloud, <span class=nw>Apache-2.0</span>), Granite 4.2 3B (IBM, <span class=nw>Apache-2.0</span>), Kokoro-82M (<span class=nw>Apache-2.0</span>), Kitten TTS 2 Mini (KittenML, <span class=nw>Apache-2.0</span>), Piper, Vosk, eSpeak NG, Tesseract OCR. Dati meteo: Open-Meteo.com (<span class=nw>CC BY 4.0</span>).</div></div>
+      <div class="row"><div class="k" data-en="Fonts">Caratteri</div><div class="v" data-en="Roboto (Google, <span class=nw>Apache-2.0</span>), JetBrains Mono (JetBrains, <span class=nw>OFL-1.1</span>).">Roboto (Google, <span class=nw>Apache-2.0</span>), JetBrains Mono (JetBrains, <span class=nw>OFL-1.1</span>).</div></div>
     </div>
     <div class="note" data-en="<b>Local AI models.</b> Qwen3 4B Instruct (2507) by the Qwen team (Alibaba Cloud) and Granite 4.2 3B by IBM are licensed under the Apache License 2.0. The full licenses ship inside the image.">
       <b>Modelli AI locali.</b> Qwen3 4B Instruct (2507) del team Qwen (Alibaba Cloud) e Granite 4.2 3B di IBM sono distribuiti con la licenza Apache 2.0. I testi completi delle licenze sono inclusi nell'immagine.
@@ -817,7 +879,7 @@
 
     <h3 style="font-size:19px;margin-top:34px" data-en="1. This website">1. Questo sito</h3>
     <p data-en="This site is made of static pages. It has no cookies, no analytics, no trackers, no advertising and no accounts. It doesn't profile you and doesn't know who you are.">
-      Questo sito è fatto di pagine statiche. Non ha cookie, non ha statistiche, non ha traccianti,
+      Questo sito è fatto di pagine statiche. Non ha cookie, non ha statistiche, non ha tracker,
       non ha pubblicità e non ha account. Non ti profila e non sa chi sei.
     </p>
     <div class="rows">
@@ -832,12 +894,13 @@
           Per impostazione predefinita nulla di ciò che fai o scrivi viene inviato a nessuno, salvo i casi elencati qui sotto. L'AI è locale; le conversazioni restano sul dispositivo. Niente telemetria, niente profilazione, nessun «phone-home».
         </p>
     <div class="rows">
-      <div class="row"><div class="k" data-en="IP map">Mappa degli IP</div><div class="v" data-en="Only if you turn it on (it is off by default) and only while the Monitor's Map is open, IP locations are requested from an external service (ipwho.is) to draw them.">Solo se lo attivi (di default è spento) e solo mentre la Mappa del Monitor è aperta, le posizioni degli IP vengono chieste a un servizio esterno (ipwho.is) per disegnarle.</div></div>
-      <div class="row"><div class="k" data-en="Current facts">Fatti attuali</div><div class="v" data-en="Only for questions about current facts (who holds an office, news, results) the question, shortened, is looked up on Wikipedia, so that the answer is current. Never the conversation. You can turn it off in Settings › AI.">Solo per le domande su fatti attuali (chi ricopre una carica, notizie, risultati) la domanda, abbreviata, viene cercata su Wikipedia, così la risposta è aggiornata. Mai la conversazione. Puoi spegnerlo in Impostazioni › AI.</div></div>
-          <div class="row"><div class="k" data-en="Updates">Aggiornamenti</div><div class="v" data-en="Like any system, it contacts the Debian repositories to install packages and updates when you ask; on an installed system security updates are installed automatically, and you can turn that off. ZETA RAYS updates come from zetarays.org/apt in the same way: before each check the system only asks whether that address answers.">Come ogni sistema, contatta i repository Debian per installare pacchetti e aggiornamenti quando lo chiedi; su un sistema installato gli aggiornamenti di sicurezza si installano da soli, e puoi disattivarlo. Gli aggiornamenti di ZETA RAYS arrivano allo stesso modo da zetarays.org/apt: prima di ogni controllo il sistema chiede solo se quell'indirizzo risponde.</div></div>
-      <div class="row"><div class="k" data-en="ZETA's memory">Memoria di ZETA</div><div class="v" data-en="Conversations and memories stay in one file on your computer, readable only by you. No online AI service exists in the system: nothing you write or say to ZETA is sent anywhere.">Conversazioni e ricordi restano in un solo file sul tuo computer, leggibile solo da te. Nel sistema non esistono servizi di AI online: niente di quello che scrivi o dici a ZETA viene inviato altrove.</div></div>
-      <div class="row"><div class="k" data-en="Screen and clipboard">Schermo e appunti</div><div class="v" data-en="&ldquo;What's on my screen?&rdquo;, Ask ZETA to Summarize and text recognition work on the computer: the picture of the window is deleted at once. The clipboard history stays in your home folder, readable only by you, and passwords are never saved in it. Screenshots and recordings are saved only where you see them.">«Cosa c'è sullo schermo?», Chiedi a ZETA di riassumere e il riconoscimento del testo funzionano sul computer: l'immagine della finestra viene cancellata subito. La cronologia degli appunti resta nella tua cartella personale, leggibile solo da te, e le password non ci vengono mai salvate. Screenshot e registrazioni vengono salvati solo dove li vedi.</div></div>
-      <div class="row"><div class="k" data-en="Verifiable">Verificabile</div><div class="v" data-en="The firewall is on by default, the Monitor shows every open connection, and the code is free: you can check what is written here yourself.">Il firewall è attivo di default, il Monitor mostra ogni connessione aperta, e il codice è libero: puoi verificare tu stesso quanto è scritto qui.</div></div>
+      <div class="row"><div class="k" data-en="IP map">Mappa degli IP</div><div class="v" data-en="Only if you turn it on, and only while the Monitor's Map is open, IP locations are requested from an external service (ipwho.is).">Solo se la accendi, e solo mentre la Mappa del Monitor è aperta, la posizione degli IP viene chiesta a un servizio esterno (ipwho.is).</div></div>
+      <div class="row"><div class="k" data-en="Today's facts">Fatti di oggi</div><div class="v" data-en="Only when you ask for the weather, the news, Wikipedia or a web page does the request it needs leave: for the weather, the town you name, never the conversation. One switch in Settings › AI turns it all off.">Solo quando chiedi il meteo, le notizie, Wikipedia o una pagina web esce la richiesta che serve: per il meteo la città che dici tu, mai la conversazione. Un interruttore in Impostazioni › AI spegne tutto.</div></div>
+      <div class="row"><div class="k" data-en="Voice">Voce</div><div class="v" data-en="Speech is recognized on the computer and the audio is not saved. &ldquo;Hey ZETA&rdquo; stays off until you turn it on.">La voce viene riconosciuta sul computer e l'audio non viene salvato. «Ehi ZETA» resta spento finché non lo accendi.</div></div>
+      <div class="row"><div class="k" data-en="Updates">Aggiornamenti</div><div class="v" data-en="The system contacts the Debian repositories, and zetarays.org/apt for ZETA RAYS updates, only to update or install programs; automatic security updates can be turned off.">Il sistema contatta i repository di Debian, e zetarays.org/apt per gli aggiornamenti di ZETA RAYS, solo per aggiornarsi o installare programmi; gli aggiornamenti di sicurezza automatici si possono spegnere.</div></div>
+      <div class="row"><div class="k" data-en="ZETA's memory">Memoria di ZETA</div><div class="v" data-en="Memory, reminders and the search index live in files only your account can read. There is no online AI service in the system.">Memoria, promemoria e indice della ricerca stanno in file che può leggere solo il tuo account. Nel sistema non esistono servizi di AI online.</div></div>
+      <div class="row"><div class="k" data-en="Screen and clipboard">Schermo e appunti</div><div class="v" data-en="&ldquo;What's on my screen?&rdquo; and text recognition work on the computer; the clipboard history stays yours and never saves passwords.">«Cosa c'è sullo schermo?» e il riconoscimento del testo funzionano sul computer; la cronologia degli appunti resta tua e non salva mai le password.</div></div>
+      <div class="row"><div class="k" data-en="Verifiable">Verificabile</div><div class="v" data-en="The firewall is on by default, the Monitor shows every open connection, and the code is free: you can check what is written here yourself.">Il firewall è attivo di serie, il Monitor mostra ogni connessione aperta, e il codice è libero: puoi verificare tu stesso quanto è scritto qui.</div></div>
     </div>
   </section>
 
@@ -852,10 +915,6 @@
       <div class="cbox">
         <span class="clbl" data-en="Email">Email</span>
         <a class="cval" href="mailto:info@zetarays.org">info@zetarays.org</a>
-      </div>
-      <div class="cbox">
-        <span class="clbl" data-en="Project by">Progetto a cura di</span>
-        <span class="cval">Francesco Megna</span>
       </div>
       <div class="cbox">
         <span class="clbl" data-en="Web">Sito</span>
@@ -896,10 +955,11 @@
       <a href="#privacy" data-en="Privacy">Privacy</a>
       <a href="#legal" data-en="Legal notices">Note legali</a>
       <a href="#contact" data-en="Contact">Contatti</a>
+      <a href="release-notes.html" data-en="Release notes">Note di rilascio</a>
       <a class="gh-link" href="https://github.com/Zetarays/zetarays-os" target="_blank" rel="noopener noreferrer"><svg class="gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       <a href="mailto:info@zetarays.org">info@zetarays.org</a>
     </div>
-    <p style="color:var(--ink-faint)">© 2026 ZETA RAYS · zetarays.org · <span data-en="Free software, GPL-3.0-or-later">Software libero, GPL-3.0-or-later</span> · <span data-en="Project by Francesco Megna">Progetto a cura di Francesco Megna</span></p>
+    <p style="color:var(--ink-faint)">© 2026 ZETA RAYS · zetarays.org · <span data-en="Free software, <span class=nw>GPL-3.0-or-later</span>">Software libero, <span class=nw>GPL-3.0-or-later</span></span> · <span data-en="Project by Francesco Megna">Progetto a cura di Francesco Megna</span></p>
   </div>
 </footer>
 
@@ -1006,6 +1066,8 @@
     var rows = document.getElementById("desktop-rows");
     var more = document.getElementById("desktop-more");
     if (!rows || !more || !window.matchMedia || !matchMedia("(max-width: 760px)").matches) return;
+    // a short list (5.0 has 10 entries) is shown whole: hiding two is not worth a button
+    if (rows.querySelectorAll(".row").length <= 12) return;
     rows.classList.add("collapsed");
     more.hidden = false;
     more.addEventListener("click", function(){
@@ -1066,5 +1128,99 @@
                              "&body=" + encodeURIComponent(body);
     });
   })();
+</script>
+<script>
+// ZETA's face, as in the system: particles drift apart, then gather into
+// the ZETA RAYS symbol and light up as if she were speaking. Plain canvas,
+// no libraries; it stops when the page is hidden or scrolled away, and the
+// static symbol stays for reduced motion or old browsers.
+(function(){
+  var mark = document.querySelector(".hero-mark");
+  var canvas = mark && mark.querySelector("canvas.face");
+  var path = document.querySelector("#zeta-sym path");
+  if (!canvas || !path || !canvas.getContext || typeof Path2D === "undefined") return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ctx = canvas.getContext("2d");
+  var W = 230.83, H = 206.18, N = 1500, M = 0.08;
+  var pts = [], size = 0, dpr = 1, running = false, visible = true, t0 = performance.now();
+  var mouse = {x: -1e4, y: -1e4};
+
+  function sample(){
+    // points inside the symbol, from an offscreen picture of its path
+    var S = 240, off = document.createElement("canvas");
+    off.width = off.height = S;
+    var o = off.getContext("2d"), k = S / W;
+    o.setTransform(k, 0, 0, k, 0, (S - H * k) / 2);
+    o.fill(new Path2D(path.getAttribute("d")));
+    var data = o.getImageData(0, 0, S, S).data, inside = [];
+    for (var y = 0; y < S; y++) for (var x = 0; x < S; x++)
+      if (data[(y * S + x) * 4 + 3] > 128) inside.push([x / S, y / S]);
+    if (!inside.length) return false;
+    for (var i = 0; i < N; i++){
+      var p = inside[(Math.random() * inside.length) | 0];
+      var a = Math.random() * 6.2832, r = 0.18 + Math.random() * 0.32;
+      var sx = 0.5 + Math.cos(a) * r, sy = 0.5 + Math.sin(a) * r;
+      pts.push({tx: p[0], ty: p[1], sx: sx, sy: sy, x: sx, y: sy, vx: 0, vy: 0,
+                ph: Math.random() * 6.2832, b: 0.45 + Math.random() * 0.55});
+    }
+    return true;
+  }
+  function resize(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    size = Math.round(canvas.clientWidth * dpr);
+    if (size > 0) canvas.width = canvas.height = size;
+  }
+  function accent(){
+    var v = getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").trim();
+    return v || "58,141,255";
+  }
+  function frame(now){
+    if (!running) return;
+    var t = (now - t0) / 1000;
+    // a 10 s cycle: scattered, gathering, together and speaking, drifting off
+    var c = t % 10, k;
+    if (c < 1.5) k = 0; else if (c < 3.5) k = (c - 1.5) / 2; else if (c < 8.5) k = 1; else k = 1 - (c - 8.5) / 1.5;
+    k = k * k * (3 - 2 * k);
+    var speak = c > 4 && c < 8.5 ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7.3) * Math.sin(t * 2.1)) : 0;
+    ctx.clearRect(0, 0, size, size);
+    ctx.globalCompositeOperation = "lighter";
+    var rgb = accent(), dot = Math.max(1.2, 1.8 * dpr), span = 1 - 2 * M;
+    for (var i = 0; i < pts.length; i++){
+      var p = pts[i];
+      var gx = p.sx + (p.tx - p.sx) * k + Math.sin(t * 0.7 + p.ph) * 0.012 * (1.2 - k);
+      var gy = p.sy + (p.ty - p.sy) * k + Math.cos(t * 0.6 + p.ph) * 0.012 * (1.2 - k);
+      p.vx = (p.vx + (gx - p.x) * 0.055) * 0.84;
+      p.vy = (p.vy + (gy - p.y) * 0.055) * 0.84;
+      var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 0.012){ p.vx += dx * 0.0004 / (d2 + 0.002); p.vy += dy * 0.0004 / (d2 + 0.002); }
+      p.x += p.vx; p.y += p.vy;
+      var a = p.b * (0.35 + 0.65 * k) * (0.75 + 0.5 * speak * (0.5 + 0.5 * Math.sin(t * 9 + p.ph * 3)));
+      ctx.fillStyle = "rgba(" + rgb + "," + Math.min(1, a).toFixed(3) + ")";
+      ctx.fillRect((M + p.x * span) * size, (M + p.y * span) * size, dot, dot);
+    }
+    ctx.globalCompositeOperation = "source-over";
+    requestAnimationFrame(frame);
+  }
+  function update(){
+    var go = visible && !document.hidden;
+    if (go && !running){ running = true; requestAnimationFrame(frame); }
+    else if (!go) running = false;
+  }
+  if (!sample()) return;
+  mark.classList.add("alive");
+  resize();
+  window.addEventListener("resize", resize);
+  canvas.addEventListener("pointermove", function(e){
+    var r = canvas.getBoundingClientRect();
+    mouse.x = ((e.clientX - r.left) / r.width - M) / (1 - 2 * M);
+    mouse.y = ((e.clientY - r.top) / r.height - M) / (1 - 2 * M);
+  });
+  canvas.addEventListener("pointerleave", function(){ mouse.x = mouse.y = -1e4; });
+  document.addEventListener("visibilitychange", update);
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(e){ visible = e[0].isIntersecting; update(); }).observe(canvas);
+  }
+  update();
+})();
 </script>
 </html>

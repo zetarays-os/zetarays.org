@@ -1,8 +1,10 @@
 # zetarays.org
 
-The **ZETA RAYS OS** website (<https://zetarays.org>): a single page
-(`index.html`, Italian and English), the `README.txt` of the images,
-`SHA256SUMS` and the official wallpapers in `wallpapers/`.
+The **ZETA RAYS OS** website (<https://zetarays.org>): the home page
+(`index.html`, Italian and English), the release notes
+(`release-notes.html`), the screenshots page (`screenshots/`), the
+`README.txt` of the images, `SHA256SUMS` and the official wallpapers in
+`wallpapers/`.
 
 The images themselves are not here: they are on `download.zetarays.org`.
 
