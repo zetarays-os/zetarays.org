@@ -97,19 +97,19 @@ Upgrading from version 4.5, without reinstalling
 
   zetarays-5.0-amd64.iso    Intel and AMD PCs. This is the right file for
                             almost every desktop and laptop.
-                            8,234,182,656 bytes (8.23 GB)
+                            8,226,054,144 bytes (8.23 GB)
 
   zetarays-5.0-arm64.iso    64-bit ARM machines and Apple Silicon Macs
                             (with UTM or QEMU).
-                            8,346,744,832 bytes (8.35 GB)
+                            8,341,211,136 bytes (8.34 GB)
 
   zetarays-5.0-amd64.ova    Ready-made VirtualBox machine for Intel and AMD
                             PCs. Import it and start it, nothing to install.
-                            8,506,054,656 bytes (8.51 GB)
+                            8,500,474,880 bytes (8.50 GB)
 
   zetarays-5.0-arm64.ova    Ready-made VirtualBox machine for Apple Silicon
                             Macs (VirtualBox 7.2 or later).
-                            8,622,540,288 bytes (8.62 GB)
+                            8,616,907,776 bytes (8.62 GB)
 
 Use an ISO to install ZETA RAYS on a computer, or to try it from a USB stick
 without touching your disk. Use an OVA to try it inside a window, leaving your
@@ -126,10 +126,10 @@ system then uses them everywhere (see "Language and keyboard" in section 6).
 Always check that the file arrived intact. The SHA-256 checksum must match
 exactly.
 
-  arm64.iso   4625863fea8f1b6032945d22bb57b75c09022e871e51a6e3813d8b0cc8442718
-  arm64.ova   99d30369151ac32b4ec55bd86f1340b1130e842bec138f5df5b6c40aaac19f26
-  amd64.iso   fe0022fafd28f3735068e5df32faffcbd7ef65bf491e291852217eb12bd9fd8a
-  amd64.ova   7533ab1269eb1be5c884a9a73f616fa3e7543599dc20c787ed8b34abc4939a1d
+  arm64.iso   ce7871881cceb97dbfa3242dccbc8a2bd1739a9c63ebba015e1e00832f09097f
+  arm64.ova   8ed59d7c8f4da9a69d486c7b265c8777da2c6f65a4b681826eb3267e7685c81d
+  amd64.iso   125b167f550d51d54fd6094aa7c45d01033e6c354c31b731c963b9463e2aacd2
+  amd64.ova   616b800f3154feacc28d6620742e29333e3d92198b769ce88ddcef790dec151b
 
 The same checksums, and those of the two upgrade files, are in the
 SHA256SUMS file, next to the images.
@@ -402,7 +402,7 @@ Firefox start page
 Look and feel
   Light and dark theme, with SUPER + T or from the Control Center. An accent
   color of your choice, which retints the bar, borders, launcher, wallpaper
-  and terminal together. The default wallpaper is the black pyramid. Twenty
+  and terminal together. The default wallpaper is the black pyramid. Eighteen
   ZETA RAYS wallpapers (six pyramids, the logo in five colors, waves,
   circuits and more) are one click away in Settings > Appearance >
   Wallpaper, or ask ZETA: "set the red pyramid wallpaper". The lock
