@@ -1,5 +1,5 @@
 ===============================================================================
- ZETA RAYS OS 5.0
+ ZETA RAYS OS 5.1
  A free, minimal operating system with local AI and security tools.
  https://zetarays.org   .   info@zetarays.org
 ===============================================================================
@@ -12,6 +12,31 @@
   6. What is inside                13. Contact
   7. ZETA, the AI
 
+
+NEW IN ZETA RAYS 5.1
+-------------------------------------------------------------------------------
+
+ZETA knows you better and does more. Everything still runs on your computer.
+Computers with 5.0 get 5.1 from Settings > Software Update.
+
+- Exact answers without the model: "how much is 15 times 23?", "convert 10
+  miles to km", "how many days until Christmas?".
+- Music by voice: "play some relaxing music", "what song is this?", "turn
+  down just the music", "pause".
+- Rules in your words: "when I connect the headphones, set the volume to
+  30%", "when I open Firefox, turn on Do Not Disturb".
+- A memory that knows your family: names, yearly birthday reminders,
+  "write to my wife that I'll be late" (a draft, never sent), "what did we
+  talk about yesterday?".
+- Corrections: after "no, I meant the Work folder" she does it right, and
+  next time at once.
+- "ZETA speaks first" (Settings > AI, off by default): a finished
+  download, a low battery, a break after two hours, a birthday tomorrow.
+- Alarms wake the computer from suspend. "Hey ZETA, what time is it" works
+  in one breath.
+- Requests with several steps are done whole or not at all. Scheduled
+  shutdown, airplane mode, archives, her voice and the wallpaper by voice.
+- Steadier title bars (no more flicker) and a lighter bar.
 
 NEW IN ZETA RAYS 5.0
 -------------------------------------------------------------------------------
@@ -53,12 +78,12 @@ ZETA becomes someone you talk to. Everything still runs on your computer.
 Upgrading from version 4.5, without reinstalling
   Download the upgrade file for your computer from zetarays.org (Download
   section), next to the images:
-    zetarays-5.0-upgrade-amd64.run    Intel and AMD PCs
-    zetarays-5.0-upgrade-arm64.run    Apple Silicon and ARM
+    zetarays-5.1-upgrade-amd64.run    Intel and AMD PCs
+    zetarays-5.1-upgrade-arm64.run    Apple Silicon and ARM
   Open a terminal in the folder of the file (amd64 shown here):
-    sudo bash zetarays-5.0-upgrade-amd64.run --dry-run
+    sudo bash zetarays-5.1-upgrade-amd64.run --dry-run
         shows what would change, and changes nothing
-    sudo bash zetarays-5.0-upgrade-amd64.run
+    sudo bash zetarays-5.1-upgrade-amd64.run
         upgrades (it asks before starting), then offers to restart
   Without a terminal: in Files, right-click the file > Properties >
   Permissions, allow running it as a program, then double-click it and
@@ -95,21 +120,21 @@ Upgrading from version 4.5, without reinstalling
 1. WHICH FILE TO DOWNLOAD
 -------------------------------------------------------------------------------
 
-  zetarays-5.0-amd64.iso    Intel and AMD PCs. This is the right file for
+  zetarays-5.1-amd64.iso    Intel and AMD PCs. This is the right file for
                             almost every desktop and laptop.
                             8,226,054,144 bytes (8.23 GB)
 
-  zetarays-5.0-arm64.iso    64-bit ARM machines and Apple Silicon Macs
+  zetarays-5.1-arm64.iso    64-bit ARM machines and Apple Silicon Macs
                             (with UTM or QEMU).
-                            8,341,211,136 bytes (8.34 GB)
+                            8,341,551,104 bytes (8.34 GB)
 
-  zetarays-5.0-amd64.ova    Ready-made VirtualBox machine for Intel and AMD
+  zetarays-5.1-amd64.ova    Ready-made VirtualBox machine for Intel and AMD
                             PCs. Import it and start it, nothing to install.
-                            8,500,474,880 bytes (8.50 GB)
+                            8,501,002,752 bytes (8.50 GB)
 
-  zetarays-5.0-arm64.ova    Ready-made VirtualBox machine for Apple Silicon
+  zetarays-5.1-arm64.ova    Ready-made VirtualBox machine for Apple Silicon
                             Macs (VirtualBox 7.2 or later).
-                            8,616,907,776 bytes (8.62 GB)
+                            8,617,224,192 bytes (8.62 GB)
 
 Use an ISO to install ZETA RAYS on a computer, or to try it from a USB stick
 without touching your disk. Use an OVA to try it inside a window, leaving your
@@ -126,10 +151,10 @@ system then uses them everywhere (see "Language and keyboard" in section 6).
 Always check that the file arrived intact. The SHA-256 checksum must match
 exactly.
 
-  arm64.iso   ce7871881cceb97dbfa3242dccbc8a2bd1739a9c63ebba015e1e00832f09097f
-  arm64.ova   8ed59d7c8f4da9a69d486c7b265c8777da2c6f65a4b681826eb3267e7685c81d
-  amd64.iso   125b167f550d51d54fd6094aa7c45d01033e6c354c31b731c963b9463e2aacd2
-  amd64.ova   616b800f3154feacc28d6620742e29333e3d92198b769ce88ddcef790dec151b
+  arm64.iso   fd24030dfceba2f9475f68f5483c0c7e911b6a6e01f4e94be72dd171ea6bf4df
+  arm64.ova   bf64765808a679c0ab4e2416f45172e341c6da96d6ea8a3167cc36f73c687b9d
+  amd64.iso   b1b510b79a1ea92fcc1c55c91b35c8cfa3b46d8e0adf3699709f8da5eebcd84d
+  amd64.ova   5d287903a6a23c45f536a4de46a12aef3c0a7b6d20ec8d4cd383b3a49bdcc1c0
 
 The same checksums, and those of the two upgrade files, are in the
 SHA256SUMS file, next to the images.
@@ -137,13 +162,13 @@ SHA256SUMS file, next to the images.
 How to check:
 
   Windows (PowerShell)
-      Get-FileHash .\zetarays-5.0-amd64.iso -Algorithm SHA256
+      Get-FileHash .\zetarays-5.1-amd64.iso -Algorithm SHA256
 
   macOS (Terminal)
-      shasum -a 256 zetarays-5.0-arm64.iso
+      shasum -a 256 zetarays-5.1-arm64.iso
 
   Linux (Terminal)
-      sha256sum zetarays-5.0-amd64.iso
+      sha256sum zetarays-5.1-amd64.iso
 
   All files at once, with SHA256SUMS in the same folder:
       sha256sum -c SHA256SUMS        (Linux)

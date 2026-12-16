@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZETA RAYS OS</title>
-<meta name="description" content="ZETA RAYS OS 5.0. Intelligence, living with you: a new kind of operating system, private by design and intelligent at its core. ZETA listens, answers in her own voice and gets things done, always with Undo. No account, no subscription.">
+<meta name="description" content="ZETA RAYS OS 5.1. Intelligence, living with you: a new kind of operating system, private by design and intelligent at its core. ZETA listens, answers in her own voice and gets things done, always with Undo. No account, no subscription.">
 <meta name="theme-color" content="#08080A">
 <link rel="canonical" href="https://zetarays.org/">
 
@@ -23,15 +23,15 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:url" content="https://zetarays.org/">
-<meta property="og:title" content="ZETA RAYS OS 5.0 · Intelligence, living with you">
-<meta property="og:description" content="ZETA RAYS OS 5.0. Intelligence, living with you: a new kind of operating system, private by design and intelligent at its core. ZETA listens, answers in her own voice and gets things done, always with Undo. No account, no subscription.">
+<meta property="og:title" content="ZETA RAYS OS 5.1 · Intelligence, living with you">
+<meta property="og:description" content="ZETA RAYS OS 5.1. Intelligence, living with you: a new kind of operating system, private by design and intelligent at its core. ZETA listens, answers in her own voice and gets things done, always with Undo. No account, no subscription.">
 <meta property="og:image" content="https://zetarays.org/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ZETA RAYS OS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ZETA RAYS OS 5.0 · An intelligence that lives with you">
-<meta name="twitter:description" content="ZETA RAYS 5.0, born around AI: ZETA listens, speaks and gets things done for you. No account, no subscription.">
+<meta name="twitter:title" content="ZETA RAYS OS 5.1 · An intelligence that lives with you">
+<meta name="twitter:description" content="ZETA RAYS 5.1: ZETA listens, speaks and gets things done for you, follows the rules you give her and remembers what matters. No account, no subscription.">
 <meta name="twitter:image" content="https://zetarays.org/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -371,7 +371,7 @@
     display:flex; flex-direction:column; gap:6px}
   .dl .arch{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
     color:var(--accent)}
-  .dl h3{font-size:18px}
+  .dl h3{font-size:18px; letter-spacing:.025em; word-spacing:.14em; line-height:1.3}
   .dl .desc{color:var(--ink-dim); font-size:14px; flex:1}
   .dl-links{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
   .dl-links a{font-family:var(--mono); font-size:12.5px; text-decoration:none; padding:8px 14px;
@@ -383,6 +383,15 @@
   .dl-links a.run:hover{border-color:var(--accent); color:var(--accent)}
   /* --- upgrade from the previous release --- */
   .dl.upgrade{margin-top:16px}
+  .dl.manual{margin-top:16px; flex-direction:row; align-items:center; gap:26px}
+  .manual-cover{flex:0 0 150px; display:block; border:1px solid var(--line-2); border-radius:6px; overflow:hidden;
+    line-height:0; transition:border-color .2s, transform .2s}
+  .manual-cover:hover{border-color:var(--accent); transform:translateY(-2px)}
+  .manual-cover img{width:100%; height:auto; display:block}
+  .manual-text{display:flex; flex-direction:column; gap:6px; min-width:0}
+  html[lang="en"] .only-it, html:not([lang="en"]) .only-en{display:none}
+  @media (max-width:560px){ .dl.manual{flex-direction:column; align-items:flex-start} .manual-cover{flex-basis:auto; width:140px} }
+  .dl-links a.pdf{background:var(--accent); color:var(--accent-ink); font-weight:500}
   .upgrade .steps{margin:16px 0 0; padding-left:20px; color:var(--ink-dim); font-size:14px; line-height:1.6}
   .upgrade .steps li + li{margin-top:6px}
   .upgrade code{font-family:var(--mono); font-size:12px; color:var(--accent); overflow-wrap:anywhere}
@@ -526,6 +535,7 @@
   }
 
   /* --- 5.0: the release built around AI --- */
+  a.badge{text-decoration:none}
   .badge{display:inline-block; font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
     text-transform:uppercase; color:var(--accent); border:1px solid rgba(var(--accent-rgb),.45);
     background:rgba(var(--accent-rgb),.08); border-radius:999px; padding:6px 12px; margin:0 0 22px}
@@ -586,7 +596,7 @@
   <!-- HERO -->
   <section class="hero wrap">
     <div class="hero-text">
-      <p class="badge" data-en="New in 5.0 · born around AI">Novità 5.0 · nato intorno all'AI</p>
+      <a class="badge" href="#new" data-en="New in 5.1 · Diamond">Novità 5.1 · Diamond</a>
       <h1>ZETA RAYS OS</h1>
       <p class="tag" data-en="<span class=g>Intelligence,</span><span class=sep> </span><span class=g>living with you.</span>"><span class=g>L'intelligenza</span><span class=sep> </span><span class=g>che vive con te.</span></p>
       <p class="ratio" data-en="A new kind of operating system. Private by design. Intelligent at its core.">
@@ -612,11 +622,71 @@
   </section>
 
   <div class="wrap"><div class="stats" role="group" aria-label="ZETA in numeri" data-en-aria="ZETA in numbers">
-    <div class="stat"><b>182</b><span data-en="things she can do">cose che sa fare</span></div>
+    <div class="stat"><b>212</b><span data-en="things she can do">cose che sa fare</span></div>
     <div class="stat"><b>≈ 3 s</b><span data-en="and she answers aloud">e ti risponde a voce</span></div>
     <div class="stat"><b>100%</b><span data-en="private, no account">privata, niente account</span></div>
     <div class="stat"><b>8 GB</b><span data-en="of RAM is all she needs">di RAM le bastano</span></div>
   </div></div>
+
+  <!-- NEW IN 5.1: the update of 5.0 (Software Update on 5.0 computers) -->
+  <section class="wrap" id="new">
+    <p class="eyebrow" data-en="New in 5.1">Novità della 5.1</p>
+    <h2 data-en="She knows you better. She does more.">Ti conosce meglio. Fa di più.</h2>
+    <p class="lead" data-en="Exact answers, music by voice, rules you set and a memory that remembers your family. All on your computer, and nothing new keeps running in the background.">
+      Risposte esatte, musica a voce, regole che decidi tu e una memoria che ricorda la tua famiglia. Tutto sul tuo computer, e niente di nuovo resta acceso in sottofondo.
+    </p>
+    <div class="grid cols-3">
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01"/></svg>
+        <h3 data-en="Exact answers">Risposte esatte</h3>
+        <p data-en="&ldquo;How much is 15 times 23?&rdquo;, &ldquo;convert 10 miles to km&rdquo;, &ldquo;how many days until Christmas?&rdquo;. Exact results, without the model.">«Quanto fa 15 per 23?», «converti 10 miglia in km», «quanti giorni mancano a Natale?». Risultati esatti, senza passare dal modello.</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+        <h3 data-en="Music by voice">Musica a voce</h3>
+        <p data-en="&ldquo;Play some relaxing music&rdquo; from your Music folder, &ldquo;what song is this?&rdquo;, &ldquo;turn down just the music&rdquo;, &ldquo;pause&rdquo;, &ldquo;resume&rdquo;.">«Metti un po' di musica rilassante» dalla tua cartella Musica, «che canzone è questa?», «abbassa solo la musica», «pausa», «riprendi».</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>
+        <h3 data-en="&ldquo;When&hellip;, do&hellip;&rdquo;">«Quando…, fai…»</h3>
+        <p data-en="&ldquo;When I connect the headphones, set the volume to 30%&rdquo;, &ldquo;every evening at 11 pm turn on Do Not Disturb&rdquo;. &ldquo;What rules do you have?&rdquo; lists them, and one sentence removes any of them.">«Quando collego le cuffie, metti il volume al 30%», «ogni sera alle 23 attiva Non disturbare». «Quali regole hai?» te le elenca, e con una frase ne togli una.</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg>
+        <h3 data-en="She remembers your family">Ricorda la tua famiglia</h3>
+        <p data-en="&ldquo;Write to my wife that I'll be late&rdquo; prepares a draft, and the birthdays you mention become yearly reminders if you say yes. She also remembers your talks: &ldquo;what did we talk about yesterday?&rdquo;.">«Scrivi a mia moglie che arrivo tardi» prepara una bozza, e i compleanni che le dici diventano promemoria ogni anno, se vuoi. E ricorda i vostri discorsi: «di cosa abbiamo parlato ieri?».</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+        <h3 data-en="&ldquo;No, I meant&hellip;&rdquo;">«No, intendevo…»</h3>
+        <p data-en="After a command, &ldquo;no, I meant the Work folder&rdquo; does the right thing, and next time the same words do it at once. You see every correction in Settings, and delete it when you want.">Dopo un comando, «no, intendevo la cartella Lavoro» fa la cosa giusta, e la volta dopo le stesse parole la fanno subito. Ogni correzione la vedi in Impostazioni, e la cancelli quando vuoi.</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10.5h8"/></svg>
+        <h3 data-en="ZETA speaks first">ZETA parla per prima</h3>
+        <p data-en="Only if you turn on its switch in Settings (off by default): a download is finished, the battery is low, time for a break, a birthday tomorrow. Never in Do Not Disturb, in full screen or at night, and at most three times a day.">Solo se accendi l'interruttore in Impostazioni (di serie è spento): un download finito, la batteria scarica, una pausa, un compleanno domani. Mai in Non disturbare, a tutto schermo o di notte, e al massimo tre volte al giorno.</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 2M5 4L2.5 6.5M19 4l2.5 2.5"/></svg>
+        <h3 data-en="The alarm wakes the computer">La sveglia risveglia il computer</h3>
+        <p data-en="&ldquo;Wake me up at 7&rdquo; works even when the computer is suspended: it wakes up about 25 seconds before the alarm rings.">«Svegliami alle 7» funziona anche con il computer in sospensione: si risveglia circa 25 secondi prima che la sveglia suoni.</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 12l3 3 5-6"/></svg>
+        <h3 data-en="Never halfway">Mai a metà</h3>
+        <p data-en="A request with several steps is done whole or not at all: if one step is not clear, ZETA does nothing and tells you which one.">Una richiesta con più passi si fa tutta o per niente: se un passo non è chiaro, ZETA non fa nulla e ti dice quale.</p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.3 7a8 8 0 1 0 11.4 0"/></svg>
+        <h3 data-en="Shutdown, airplane, archives">Spegnimento, aereo, archivi</h3>
+        <p data-en="&ldquo;Shut down the computer in 30 minutes&rdquo; (always confirmed), &ldquo;turn on airplane mode&rdquo;, &ldquo;zip the Photos folder&rdquo;, &ldquo;extract photos.zip&rdquo; into a new folder, without overwriting anything.">«Spegni il computer tra 30 minuti» (sempre con conferma), «attiva la modalità aereo», «comprimi la cartella Foto», «estrai foto.zip» in una cartella nuova, senza sovrascrivere niente.</p>
+      </div>
+    </div>
+    <div class="note safe" data-en="<b>Already on 5.0?</b> 5.1 arrives in Settings › Software Update: nothing to download by hand, nothing to reinstall.">
+      <b>Hai già la 5.0?</b> La 5.1 arriva in Impostazioni › Aggiornamento software: niente da scaricare a mano, niente da reinstallare.
+    </div>
+    <p class="creds" data-en="Everything new in 5.1: <a href=&quot;release-notes.html&quot;>release notes</a>">Tutte le novità della 5.1: <a href="release-notes.html">note di rilascio</a></p>
+  </section>
 
   <!-- ZETA AT WORK -->
   <section class="wrap" id="zeta">
@@ -686,7 +756,7 @@
     <div class="grid cols-3">
       <div class="card">
         <h3 data-en="Talk to her">Le parli</h3>
-        <p data-en="Super + J, and the conversation begins: she answers aloud and turns back to listen, like a person. Five new natural voices; &ldquo;Hey ZETA&rdquo; only if you want it.">Super + J, e la conversazione comincia: ti risponde a voce e torna ad ascoltarti, come una persona. Cinque nuove voci naturali; «Ehi ZETA» solo se lo vuoi tu.</p>
+        <p data-en="Super + J, and the conversation begins: she answers aloud and turns back to listen, like a person. Four new natural voices; &ldquo;Hey ZETA&rdquo; only if you want it.">Super + J, e la conversazione comincia: ti risponde a voce e torna ad ascoltarti, come una persona. Quattro nuove voci naturali; «Ehi ZETA» solo se lo vuoi tu.</p>
       </div>
       <div class="card">
         <h3 data-en="Happy or sorry">Contenta o dispiaciuta</h3>
@@ -720,20 +790,20 @@
         <p data-en="Only what you ask her to look up outside goes out, like the weather. And with one switch in Settings, not even that.">Esce solo ciò che le chiedi di cercare fuori, come il meteo. E con un interruttore in Impostazioni, nemmeno quello.</p>
       </div>
     </div>
-    <p class="creds" data-en="Everything new in 5.0: <a href=&quot;release-notes.html&quot;>release notes</a>">Tutte le novità della 5.0: <a href="release-notes.html">note di rilascio</a></p>
+    <p class="creds" data-en="Everything new in 5.1 and 5.0: <a href=&quot;release-notes.html&quot;>release notes</a>">Tutte le novità della 5.1 e della 5.0: <a href="release-notes.html">note di rilascio</a></p>
   </section>
 
-  <!-- SCREENSHOTS: real screens of the system (5.0, English interface,
-       captured in a test virtual machine); the full set is on /screenshots/.
+  <!-- SCREENSHOTS: real screens of the system (captured on 5.0, English
+       interface, in a test virtual machine; 5.1 looks the same); the full set is on /screenshots/.
        WebP: the 640 px picture for the grid, the full size behind the link. -->
   <section class="wrap" id="screens">
-    <p class="eyebrow" data-en="Screenshots · 5.0">Screenshot · 5.0</p>
+    <p class="eyebrow" data-en="Screenshots · 5.1">Screenshot · 5.1</p>
     <h2 data-en="Seeing is believing.">Vedere per credere.</h2>
-    <p class="lead" data-en="Real screens of ZETA RAYS OS 5.0, not mock-ups. Click one to see it at full size.">
-      Schermate vere di ZETA RAYS OS 5.0, non bozzetti. Fai click su una per vederla a grandezza piena.
+    <p class="lead" data-en="Real screens of ZETA RAYS OS, not mock-ups. Click one to see it at full size.">
+      Schermate vere di ZETA RAYS OS, non bozzetti. Fai click su una per vederla a grandezza piena.
     </p>
     <div class="shots">
-      <figure class="shot big"><a href="screenshots/zeta-mode-ai-plan.webp"><img src="screenshots/zeta-mode-ai-plan-640.webp" srcset="screenshots/zeta-mode-ai-plan-640.webp 640w, screenshots/zeta-mode-ai-plan-1280.webp 1280w, screenshots/zeta-mode-ai-plan.webp 2560w" sizes="(max-width: 560px) 100vw, (max-width: 1080px) 100vw, 1080px" width="2560" height="1600" loading="lazy" decoding="async" alt="ZETA RAYS OS 5.0, modalità ZETA a tutto schermo: il volto di particelle a forma di piramide e un piano in due passi completato, con una spunta per ogni passo" data-en-alt="ZETA RAYS OS 5.0, ZETA mode in full screen: the particle face shaped as a pyramid and a two-step plan done, with a check mark for each step"></a><figcaption data-en="<b>ZETA mode</b>One sentence, two actions: the folder created and the volume turned up, each with its check mark. One word, and everything goes back."><b>Modalità ZETA</b>Una frase, due azioni: la cartella creata e il volume alzato, ognuna con la sua spunta. Una parola, e torna tutto com'era.</figcaption></figure>
+      <figure class="shot big"><a href="screenshots/zeta-mode-ai-plan.webp"><img src="screenshots/zeta-mode-ai-plan-640.webp" srcset="screenshots/zeta-mode-ai-plan-640.webp 640w, screenshots/zeta-mode-ai-plan-1280.webp 1280w, screenshots/zeta-mode-ai-plan.webp 2560w" sizes="(max-width: 560px) 100vw, (max-width: 1080px) 100vw, 1080px" width="2560" height="1600" loading="lazy" decoding="async" alt="ZETA RAYS OS, modalità ZETA a tutto schermo: il volto di particelle a forma di piramide e un piano in due passi completato, con una spunta per ogni passo" data-en-alt="ZETA RAYS OS, ZETA mode in full screen: the particle face shaped as a pyramid and a two-step plan done, with a check mark for each step"></a><figcaption data-en="<b>ZETA mode</b>One sentence, two actions: the folder created and the volume turned up, each with its check mark. One word, and everything goes back."><b>Modalità ZETA</b>Una frase, due azioni: la cartella creata e il volume alzato, ognuna con la sua spunta. Una parola, e torna tutto com'era.</figcaption></figure>
       <figure class="shot strip"><a href="screenshots/zeta-particle-face-accent-colors.webp"><img src="screenshots/zeta-particle-face-accent-colors-950.webp" srcset="screenshots/zeta-particle-face-accent-colors-950.webp 950w, screenshots/zeta-particle-face-accent-colors-1900.webp 1900w, screenshots/zeta-particle-face-accent-colors.webp 3800w" sizes="(max-width: 560px) 100vw, (max-width: 1080px) 100vw, 1080px" width="3800" height="600" loading="lazy" decoding="async" alt="Il volto di ZETA fatto di particelle nei cinque colori d'accento di ZETA RAYS OS: blu, rosso, verde, viola e bianco" data-en-alt="ZETA's particle face in the five accent colors of ZETA RAYS OS: blue, red, green, purple and white"></a><figcaption data-en="<b>Her face</b>Thousands of particles that take the accent color you choose: blue, red, green, purple or silver."><b>Il suo volto</b>Migliaia di particelle che prendono il colore d'accento che scegli: blu, rosso, verde, viola o argento.</figcaption></figure>
       <figure class="shot"><a href="screenshots/zeta-core-ai-assistant.webp"><img src="screenshots/zeta-core-ai-assistant-640.webp" srcset="screenshots/zeta-core-ai-assistant-640.webp 640w, screenshots/zeta-core-ai-assistant-1280.webp 1280w, screenshots/zeta-core-ai-assistant.webp 2560w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 360px" width="2560" height="1600" loading="lazy" decoding="async" alt="La finestra di ZETA Core sulla scrivania di ZETA RAYS OS: ha creato la cartella Trip, che compare sulla scrivania, e ha alzato il volume" data-en-alt="The ZETA Core window on the ZETA RAYS OS desktop: she created the Trip folder, which appears on the desktop, and turned up the volume"></a><figcaption data-en="<b>ZETA Core</b>The folder appears on the desktop while she tells you."><b>ZETA Core</b>La cartella compare sulla scrivania mentre lei te lo dice.</figcaption></figure>
       <figure class="shot"><a href="screenshots/zeta-network-guardian.webp"><img src="screenshots/zeta-network-guardian-640.webp" srcset="screenshots/zeta-network-guardian-640.webp 640w, screenshots/zeta-network-guardian-1280.webp 1280w, screenshots/zeta-network-guardian.webp 2560w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 360px" width="2560" height="1600" loading="lazy" decoding="async" alt="ZETA risponde alla domanda la mia rete è sicura: firewall acceso, SSH raggiungibile solo dalla rete locale, ZETA WATCH attivo, niente di sospetto" data-en-alt="ZETA answers is my network safe: firewall on, SSH reachable only from the local network, ZETA WATCH on, nothing suspicious"></a><figcaption data-en="<b>Network guardian</b>“Is my network safe?” Firewall, open services and who knocks from outside, in one answer."><b>Guardiana della rete</b>«La mia rete è sicura?» Firewall, servizi aperti e chi bussa da fuori, in una risposta.</figcaption></figure>
@@ -774,7 +844,7 @@
 
   <!-- DOWNLOAD -->
   <section class="wrap" id="download">
-    <p class="eyebrow" data-en="Download · version 5.0">Scarica · versione 5.0</p>
+    <p class="eyebrow" data-en="Download · version 5.1">Scarica · versione 5.1</p>
     <h2 data-en="Choose your machine.">Scegli la tua macchina.</h2>
     <p class="lead" data-en="ISO to install, OVA to import into VirtualBox or VMware. Each image carries the local AI models. 8 GB of RAM is enough; give a virtual machine at least 8 GB so ZETA can load her model (with 16 GB she stays ready).">
       ISO da installare, OVA da importare in VirtualBox o VMware. Ogni immagine porta con sé i modelli AI locali. Bastano 8 GB di RAM; a una macchina virtuale danne almeno 8 perché ZETA possa caricare il suo modello (con 16 GB resta pronta).
@@ -790,8 +860,8 @@
         <h3 data-en="Intel / AMD PC">PC Intel / AMD</h3>
         <p class="desc" data-en="For most desktops and laptops with an x86-64 processor.">Per la maggior parte dei computer fissi e portatili con processore x86-64.</p>
         <div class="dl-links">
-          <a class="iso" href="https://download.zetarays.org/releases/5.0/amd64/iso/zetarays-5.0-amd64.iso" download data-en="ISO · 8.2 GB">ISO · 8,2 GB</a>
-          <a class="ova" href="https://download.zetarays.org/releases/5.0/amd64/ova/zetarays-5.0-amd64.ova" download data-en="OVA · 8.5 GB">OVA · 8,5 GB</a>
+          <a class="iso" href="https://download.zetarays.org/releases/5.1/amd64/iso/zetarays-5.1-amd64.iso" download data-en="ISO · 8.2 GB">ISO · 8,2 GB</a>
+          <a class="ova" href="https://download.zetarays.org/releases/5.1/amd64/ova/zetarays-5.1-amd64.ova" download data-en="OVA · 8.5 GB">OVA · 8,5 GB</a>
         </div>
       </div>
       <div class="dl">
@@ -799,8 +869,8 @@
         <h3 data-en="Apple Silicon Mac / ARM">Mac Apple Silicon / ARM</h3>
         <p class="desc" data-en="For Apple Silicon Macs and ARM64 machines (VirtualBox 7.2+).">Per Mac con chip Apple e macchine ARM64 (VirtualBox 7.2+).</p>
         <div class="dl-links">
-          <a class="iso" href="https://download.zetarays.org/releases/5.0/arm64/iso/zetarays-5.0-arm64.iso" download data-en="ISO · 8.3 GB">ISO · 8,3 GB</a>
-          <a class="ova" href="https://download.zetarays.org/releases/5.0/arm64/ova/zetarays-5.0-arm64.ova" download data-en="OVA · 8.6 GB">OVA · 8,6 GB</a>
+          <a class="iso" href="https://download.zetarays.org/releases/5.1/arm64/iso/zetarays-5.1-arm64.iso" download data-en="ISO · 8.3 GB">ISO · 8,3 GB</a>
+          <a class="ova" href="https://download.zetarays.org/releases/5.1/arm64/ova/zetarays-5.1-arm64.ova" download data-en="OVA · 8.6 GB">OVA · 8,6 GB</a>
         </div>
       </div>
     </div>
@@ -812,15 +882,33 @@
       <h3 data-en="Already on 4.5? Upgrade without losing anything.">Hai la 4.5? Aggiorna senza perdere niente.</h3>
       <p class="desc" data-en="One file per architecture: it checks the system and saves every file it replaces, then upgrades. Your files, apps and settings stay, NAS, SSH and firewall settings included, and you can always go back to 4.5.">Un solo file per architettura: prima controlla il sistema e salva ogni file che sostituisce, poi aggiorna. File, app e impostazioni restano, comprese quelle di NAS, SSH e firewall, e puoi sempre tornare alla 4.5.</p>
       <div class="dl-links">
-        <a class="run" href="https://download.zetarays.org/releases/5.0/amd64/upgrade/zetarays-5.0-upgrade-amd64.run" download data-en="amd64 · 169 MB">amd64 · 169 MB</a>
-        <a class="run" href="https://download.zetarays.org/releases/5.0/arm64/upgrade/zetarays-5.0-upgrade-arm64.run" download data-en="arm64 · 160 MB">arm64 · 160 MB</a>
+        <a class="run" href="https://download.zetarays.org/releases/5.1/amd64/upgrade/zetarays-5.1-upgrade-amd64.run" download data-en="amd64 · 169 MB">amd64 · 169 MB</a>
+        <a class="run" href="https://download.zetarays.org/releases/5.1/arm64/upgrade/zetarays-5.1-upgrade-arm64.run" download data-en="arm64 · 160 MB">arm64 · 160 MB</a>
       </div>
       <ol class="steps">
         <li data-en="Download the file for your computer: amd64 for Intel and AMD PCs, arm64 for Apple Silicon and ARM.">Scarica il file per il tuo computer: amd64 per i PC Intel e AMD, arm64 per Apple Silicon e ARM.</li>
-        <li data-en="Open a terminal in the folder of the file and see what would change, without changing anything: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.0-upgrade-amd64.run</span> <span class=nw>--dry-run</span></code>">Apri un terminale nella cartella del file e guarda che cosa cambierebbe, senza cambiare nulla: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.0-upgrade-amd64.run</span> <span class=nw>--dry-run</span></code></li>
-        <li data-en="Upgrade, then restart when it asks: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.0-upgrade-amd64.run</span></code>">Aggiorna, poi riavvia quando te lo chiede: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.0-upgrade-amd64.run</span></code></li>
+        <li data-en="Open a terminal in the folder of the file and see what would change, without changing anything: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.1-upgrade-amd64.run</span> <span class=nw>--dry-run</span></code>">Apri un terminale nella cartella del file e guarda che cosa cambierebbe, senza cambiare nulla: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.1-upgrade-amd64.run</span> <span class=nw>--dry-run</span></code></li>
+        <li data-en="Upgrade, then restart when it asks: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.1-upgrade-amd64.run</span></code>">Aggiorna, poi riavvia quando te lo chiede: <code><span class=nw>sudo bash</span> <span class=nw>zetarays-5.1-upgrade-amd64.run</span></code></li>
       </ol>
       <p class="more" data-en="On arm64 the file name ends in arm64.run. Without a terminal: in Files, right-click the file, Properties, Permissions, allow running it as a program, then double-click it. To go back, a rollback.sh stays in /var/backups.">Su arm64 il nome del file finisce con arm64.run. Senza terminale: in File fai click con il tasto destro sul file, Proprietà, Permessi, permetti di eseguirlo come programma, poi fai doppio click. Per tornare indietro, un rollback.sh resta in /var/backups.</p>
+      <p class="more" data-en="Already on 5.0? You don't need this file: 5.1 arrives in Settings › Software Update.">Hai già la 5.0? Questo file non ti serve: la 5.1 arriva in Impostazioni › Aggiornamento software.</p>
+    </div>
+    <!-- The manual: one PDF per language, next to the images
+         (releases/<version>/manual/). The link follows the language of the
+         page: data-en-href holds the English file. -->
+    <div class="dl manual" id="manual">
+      <a class="manual-cover" href="https://download.zetarays.org/releases/5.1/manual/zetarays-5.1-manuale-it.pdf" data-en-href="https://download.zetarays.org/releases/5.1/manual/zetarays-5.1-manual-en.pdf" download>
+        <img class="only-it" src="manual/cover-it.webp" width="480" height="680" loading="lazy" decoding="async" alt="Copertina del manuale di ZETA RAYS OS, versione 5.1 Diamond">
+        <img class="only-en" src="manual/cover-en.webp" width="480" height="680" loading="lazy" decoding="async" alt="Cover of the ZETA RAYS OS manual, version 5.1 Diamond">
+      </a>
+      <div class="manual-text">
+        <span class="arch" data-en="Manual">Manuale</span>
+        <h3 data-en="The ZETA RAYS OS 5.1 manual.">Il manuale di ZETA RAYS OS 5.1.</h3>
+        <p class="desc" data-en="Everything in one PDF: installing, the desktop, talking with ZETA, memory and rules, privacy, security and troubleshooting, with pictures of the real screens.">Tutto in un PDF: installazione, scrivania, come parlare con ZETA, memoria e regole, privacy, sicurezza e soluzione dei problemi, con le immagini delle schermate vere.</p>
+        <div class="dl-links">
+          <a class="pdf" href="https://download.zetarays.org/releases/5.1/manual/zetarays-5.1-manuale-it.pdf" data-en-href="https://download.zetarays.org/releases/5.1/manual/zetarays-5.1-manual-en.pdf" download data-en="Download the manual · PDF, 89 pages">Scarica il manuale · PDF, 90 pagine</a>
+        </div>
+      </div>
     </div>
     <details class="verify">
       <summary data-en="Verify your download (SHA-256)">Verifica il file scaricato (SHA-256)</summary>
@@ -829,12 +917,12 @@
           Dopo il download controlla che il file sia arrivato intero. Il codice qui sotto deve corrispondere esattamente. Su Windows: <code>Get-FileHash .\file.iso -Algorithm SHA256</code> · su macOS: <code>shasum -a 256 file.iso</code> · su Linux: <code>sha256sum file.iso</code>. Se non corrisponde, il file è incompleto: scaricalo di nuovo e non installarlo.
         </p>
         <table>
-          <tr><td class="f">amd64.iso</td><td class="h">125b167f550d51d54fd6094aa7c45d01033e6c354c31b731c963b9463e2aacd2</td></tr>
-          <tr><td class="f">amd64.ova</td><td class="h">616b800f3154feacc28d6620742e29333e3d92198b769ce88ddcef790dec151b</td></tr>
-          <tr><td class="f">arm64.iso</td><td class="h">ce7871881cceb97dbfa3242dccbc8a2bd1739a9c63ebba015e1e00832f09097f</td></tr>
-          <tr><td class="f">arm64.ova</td><td class="h">8ed59d7c8f4da9a69d486c7b265c8777da2c6f65a4b681826eb3267e7685c81d</td></tr>
-          <tr><td class="f">upgrade-amd64.run</td><td class="h">1073cb693f6563a8d8d0a4079bd18bcaf2fda17585d4c4a07795f3e9807501f8</td></tr>
-          <tr><td class="f">upgrade-arm64.run</td><td class="h">ecce3e46cc83449781e97df28d6907f1bc994e088497ca1bbcc228f63b01a470</td></tr>
+          <tr><td class="f">amd64.iso</td><td class="h">b1b510b79a1ea92fcc1c55c91b35c8cfa3b46d8e0adf3699709f8da5eebcd84d</td></tr>
+          <tr><td class="f">amd64.ova</td><td class="h">5d287903a6a23c45f536a4de46a12aef3c0a7b6d20ec8d4cd383b3a49bdcc1c0</td></tr>
+          <tr><td class="f">arm64.iso</td><td class="h">fd24030dfceba2f9475f68f5483c0c7e911b6a6e01f4e94be72dd171ea6bf4df</td></tr>
+          <tr><td class="f">arm64.ova</td><td class="h">bf64765808a679c0ab4e2416f45172e341c6da96d6ea8a3167cc36f73c687b9d</td></tr>
+          <tr><td class="f">upgrade-amd64.run</td><td class="h">401d15c7accabbfdd185173f079162497279020e06624f6aa2fd3ca1fc4706cf</td></tr>
+          <tr><td class="f">upgrade-arm64.run</td><td class="h">b7c5f6e3350ad475a9c6f2faae9f1a07b58371a7f21491bd24e209412021409f</td></tr>
         </table>
         <p style="margin:14px 0 0" data-en="The same codes are in <a class=&quot;sums&quot; href=&quot;SHA256SUMS&quot;>SHA256SUMS</a>, ready for <code>sha256sum -c SHA256SUMS</code>.">
           Gli stessi codici sono nel file <a class="sums" href="SHA256SUMS">SHA256SUMS</a>, pronto per <code>sha256sum -c SHA256SUMS</code>.
@@ -973,6 +1061,7 @@
       nodes = document.querySelectorAll("[data-en]"),
       placeholderFields = document.querySelectorAll("[data-en-ph]"),
       ariaLabels = document.querySelectorAll("[data-en-aria]"),
+      hrefLinks = document.querySelectorAll("[data-en-href]"),
       altTexts = document.querySelectorAll("[data-en-alt]");
   function setLang(lang){
     var en = lang === "en";
@@ -992,6 +1081,14 @@
     altTexts.forEach(function(el){
       if(el.dataset.itAlt === undefined) el.dataset.itAlt = el.alt;
       el.alt = en ? el.dataset.enAlt : el.dataset.itAlt;
+    });
+    // links to a file in each language (the manual)
+    hrefLinks.forEach(function(el){
+      // the file of the language written in the page is saved once: Italian
+      // here, English in the search-engine copy (seo-zetarays)
+      if(el.dataset.itHref === undefined) el.dataset.itHref = el.getAttribute("href");
+      if(el.dataset.enHref === undefined) el.dataset.enHref = el.getAttribute("href");
+      el.setAttribute("href", en ? el.dataset.enHref : el.dataset.itHref);
     });
     applyDownloadBase();
     btnIt.setAttribute("aria-pressed", String(!en));
@@ -1121,7 +1218,7 @@
       var msg = (document.getElementById("c-msg").value || "").trim();
       var english = document.documentElement.lang === "en";
       // i18n-data: the Italian subject and signature for an Italian page
-      var subject = (english ? "ZETA RAYS: message from " : "ZETA RAYS: messaggio da ") + (name || (english ? "the website" : "sito"));
+      var subject = (english ? "ZETA RAYS: message from " : "ZETA RAYS: messaggio da ") + (name || (english ? "the website" : "sito"));  // i18n-data
       var body = msg + "\n\n" + (english ? "Sent by: " : "Inviato da: ") + (name || "-") +
                   (email ? " <" + email + ">" : "");
       window.location.href = "mailto:info@zetarays.org?subject=" + encodeURIComponent(subject) +
